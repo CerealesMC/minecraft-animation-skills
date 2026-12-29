@@ -18,12 +18,14 @@
 *.aepx
 *.jsx
 !skills/minecraft-vfx/assets/Impact-Lights.jsx
+!skills/minecraft-vfx/assets/Logo-Landing.jsx
 *.mov
 *.wav
 *.zip
 *.mp4
 *.webp
 !media/keyframes.webp
+!media/logo-landing.webp
 renders/
 private/
 references/

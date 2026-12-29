@@ -20,7 +20,8 @@ def source_files(skill, client="codex"):
     if client == "codex":
         files.append(skill / "agents/openai.yaml")
     if skill.name == "minecraft-vfx":
-        files.append(skill / "assets/Impact-Lights.jsx")
+        for script in ("Impact-Lights.jsx", "Logo-Landing.jsx"):
+            files.append(skill / "assets" / script)
     if not scripts:
         raise ValueError(f"No helper found for {skill.name}")
     for file in files:

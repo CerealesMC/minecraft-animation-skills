@@ -95,6 +95,12 @@ class LocalChecks(unittest.TestCase):
                 if path.is_file():
                     sibling = codex / path.relative_to(claude)
                     self.assertEqual(sibling.read_bytes(), path.read_bytes())
+        for client in (codex, claude):
+            location = client / "minecraft-vfx" / "assets"
+            self.assertEqual(
+                {p.name for p in location.iterdir()},
+                {"Impact-Lights.jsx", "Logo-Landing.jsx"},
+            )
         marker = claude / "minecraft-camera/SKILL.md"
         marker.write_text("custom instructions", encoding="utf-8")
         self.assertEqual(python(*args).count("Skipped existing"), 16)
@@ -120,7 +126,8 @@ class LocalChecks(unittest.TestCase):
                     self.assertNotIn("..", name)
                     self.assertNotIn("agents/", name)
                 if path.stem == "minecraft-vfx":
-                    self.assertIn(prefix + "assets/Impact-Lights.jsx", archive.namelist())
+                    for filename in ("Impact-Lights.jsx", "Logo-Landing.jsx"):
+                        self.assertIn(prefix + "assets/" + filename, archive.namelist())
                 else:
                     self.assertEqual(len(archive.namelist()), 2)
         self.assertEqual(python(*args).count("Skipped existing"), 8)
@@ -135,6 +142,28 @@ class LocalChecks(unittest.TestCase):
         self.assertEqual(coords[0], coords[-1])
         self.assertIn("[23,15.4]", source)
         self.assertIn("[135,11.2]", source)
+        if shutil.which("node"):
+            subprocess.run(["node", "--check"], input=source.encode("ascii"), check=True)
+
+    def test_logo_landing_timing_and_rest(self):
+        jsx = ROOT / "skills/minecraft-vfx/assets/Logo-Landing.jsx"
+        source = jsx.read_text(encoding="ascii")
+        tracks = {}
+        for key in ("zoom", "drift", "tilt", "alpha"):
+            values = json.loads(re.search(r"var " + key + r" = (\[.*?\]);", source, re.S)[1])
+            self.assertEqual(values[0][0], 0)
+            times = [row[0] for row in values]
+            self.assertEqual(times, sorted(set(times)))
+            tracks[key] = values
+        self.assertEqual(len(tracks["zoom"]), 18)
+        self.assertEqual(len(tracks["drift"]), 13)
+        peak = max(tracks["zoom"], key=lambda p: p[1])
+        self.assertEqual(peak[0], 10)
+        self.assertAlmostEqual(peak[1] / tracks["zoom"][-1][1], 1.0875, places=4)
+        self.assertEqual(tracks["drift"][-1], [86, 0, 0])
+        self.assertEqual(tracks["tilt"][-1], [86, 0])
+        self.assertEqual(tracks["alpha"][-1], [5, 1])
+        self.assertNotIn("w.close(2)", source)
         if shutil.which("node"):
             subprocess.run(["node", "--check"], input=source.encode("ascii"), check=True)
 

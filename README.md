@@ -15,14 +15,14 @@
 
 ## Install
 
-Start with one skill or install the whole set. The storyboard works without Blender. The After Effects script also runs on its own.
+Start with one skill or install the whole set. The storyboard works without Blender. Both After Effects scripts also run on their own.
 
 | Where you work | Fastest start | How to call the skill |
 | --- | --- | --- |
 | [Codex](https://learn.chatgpt.com/docs/build-skills) | `python install.py --all --target codex` | `$minecraft-animation` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `python install.py --all --target claude` | `/minecraft-animation` |
-| [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) on the web or desktop | Upload an individual skill ZIP from the [release](https://github.com/CerealesMC/minecraft-animation-skills/releases/tag/v1.1.0) | Enable the skill and describe the shot. |
-| After Effects | [Download Impact Lights.jsx](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/Impact-Lights.jsx) | **File → Scripts → Run Script File** |
+| [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) on the web or desktop | Upload an individual skill ZIP from the [release](https://github.com/CerealesMC/minecraft-animation-skills/releases/tag/v1.2.0) | Enable the skill and describe the shot. |
+| After Effects | [Impact Lights](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.2.0/Impact-Lights.jsx) · [Logo Landing](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.2.0/Logo-Landing.jsx) | **File → Scripts → Run Script File** |
 
 ### Codex and Claude Code
 
@@ -85,7 +85,23 @@ Frame 1 starts at zero. At 30 fps, frame 23 starts at 0.733 seconds. Listen befo
 
 ## After Effects keyframes
 
-[**Download Impact Lights.jsx**](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/Impact-Lights.jsx) · [Read the script](skills/minecraft-vfx/assets/Impact-Lights.jsx)
+### Logo Landing
+
+[**Download Logo Landing.jsx**](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.2.0/Logo-Landing.jsx) · [Read the script](skills/minecraft-vfx/assets/Logo-Landing.jsx)
+
+A short rise, a slight overshoot and a slow settle. The move uses 18 Scale keys and 13 Position keys from a trailer end card. The demo draws a lantern in After Effects. No external artwork is needed.
+
+![A pixel lantern rises, tilts and settles into position on a dark blue field.](media/logo-landing.webp)
+
+1. In After Effects, choose **File → Scripts → Run Script File** and select the JSX. Choose **Demo** to study the keys.
+2. For your own shot, place one unlocked 2D image, text, shape or precomp layer where you want it to finish. Keep it unparented and its Position dimensions joined.
+3. Select the layer, move the playhead to the entrance, run the script and choose **Apply**. Press **U** to edit the keys. One Undo restores the layer.
+
+The full move takes 2.9 seconds at 30 fps. **Fit** shortens it for a tighter cut. **Fade in** hides the layer before the playhead. Switch it off to preserve the layer's opacity. **Tilt** controls the small rotation. The script checks for existing keys and expressions on every channel it would change and stops before overwriting anything.
+
+### Impact Lights
+
+[**Download Impact Lights.jsx**](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.2.0/Impact-Lights.jsx) · [Read the script](skills/minecraft-vfx/assets/Impact-Lights.jsx)
 
 Open After Effects and choose **File → Scripts → Run Script File**. Pick **Demo** to build a six-second study. The cyan square shows the crystal’s actual screen path from *La fugueuse*. Select a layer and press **U** to inspect its keys. The demo uses native layers, masks and effects. It needs no footage or third-party plug-ins.
 
@@ -109,14 +125,14 @@ Click any name for its workflow, command examples and measurement limits.
 
 | Skill | When to use it | Claude ZIP |
 | --- | --- | --- |
-| [`minecraft-storyboard`](skills/minecraft-storyboard/SKILL.md) | Turn a premise into shots, check the timing and export After Effects markers. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-storyboard.zip) |
-| [`minecraft-assets`](skills/minecraft-assets/SKILL.md) | Stage a readable set and inspect texture paths, filters and UVs. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-assets.zip) |
-| [`minecraft-animation`](skills/minecraft-animation/SKILL.md) | Check a wrist, prop or planted foot between keyframes. Direct eyes and crowd reactions. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-animation.zip) |
-| [`minecraft-camera`](skills/minecraft-camera/SKILL.md) | Compare a moving camera with a locked view and find where a subject leaves frame. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-camera.zip) |
-| [`minecraft-lighting`](skills/minecraft-lighting/SKILL.md) | Separate a silhouette from its background and compare two patches across frames. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-lighting.zip) |
-| [`minecraft-vfx`](skills/minecraft-vfx/SKILL.md) | Tie particles and light to contact, then review cuts and loop timing. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-vfx.zip) |
-| [`minecraft-sound`](skills/minecraft-sound/SKILL.md) | Find a likely impact in a mix or isolated stem and check its timing by ear. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-sound.zip) |
-| [`minecraft-shot-notes`](skills/minecraft-shot-notes/SKILL.md) | Keep feedback by project and revisit earlier decisions. The notebook starts empty. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-shot-notes.zip) |
+| [`minecraft-storyboard`](skills/minecraft-storyboard/SKILL.md) | Turn a premise into shots, check the timing and export After Effects markers. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.2.0/minecraft-storyboard.zip) |
+| [`minecraft-assets`](skills/minecraft-assets/SKILL.md) | Stage a readable set and inspect texture paths, filters and UVs. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.2.0/minecraft-assets.zip) |
+| [`minecraft-animation`](skills/minecraft-animation/SKILL.md) | Check a wrist, prop or planted foot between keyframes. Direct eyes and crowd reactions. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.2.0/minecraft-animation.zip) |
+| [`minecraft-camera`](skills/minecraft-camera/SKILL.md) | Compare a moving camera with a locked view and find where a subject leaves frame. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.2.0/minecraft-camera.zip) |
+| [`minecraft-lighting`](skills/minecraft-lighting/SKILL.md) | Separate a silhouette from its background and compare two patches across frames. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.2.0/minecraft-lighting.zip) |
+| [`minecraft-vfx`](skills/minecraft-vfx/SKILL.md) | Animate logo reveals, sparks and impact lights. Check cuts and loops. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.2.0/minecraft-vfx.zip) |
+| [`minecraft-sound`](skills/minecraft-sound/SKILL.md) | Find a likely impact in a mix or isolated stem and check its timing by ear. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.2.0/minecraft-sound.zip) |
+| [`minecraft-shot-notes`](skills/minecraft-shot-notes/SKILL.md) | Keep feedback by project and revisit earlier decisions. The notebook starts empty. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.2.0/minecraft-shot-notes.zip) |
 
 ### Work on your own scene
 
@@ -132,7 +148,7 @@ The Blender checks read the scene without saving it. They measure points, angles
 
 ## Tools and credits
 
-The guides work independently. The timing and notebook scripts use Python 3.10+ with the standard library. Scene checks run inside [Blender](https://www.blender.org/download/) 5.x. The media checks use FFmpeg and FFprobe. Use After Effects for the generated markers and editable lighting presets.
+The guides work independently. The timing and notebook scripts use Python 3.10+ with the standard library. Scene checks run inside [Blender](https://www.blender.org/download/) 5.x. The media checks use FFmpeg and FFprobe. Use After Effects for the generated markers, editable lights and logo reveals.
 
 **Used on *La fugueuse***
 

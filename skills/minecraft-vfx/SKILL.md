@@ -1,6 +1,6 @@
 ---
 name: minecraft-vfx
-description: Design Minecraft particles, impacts, water and trails. Finish a Blender shot in After Effects or check a video export for timing issues, repeated frames and a bad loop seam.
+description: Design Minecraft particles, water and trails. Add editable impact lights or a logo reveal in After Effects. Check timing, duplicate frames and loop seams.
 ---
 
 # Effects and delivery
@@ -23,6 +23,12 @@ Use [Impact Lights](assets/Impact-Lights.jsx) for a keyed flash, two bounces, a 
 For an existing composition, place the playhead on the impact for Brass or Ice, or at the start for the other presets. Select one unparented 2D layer to start a light at its current anchor, or use the composition center. The script samples the position once. Select the new layer and press **P** to adjust it. Crystal follows the example trajectory, so adapt its Position keys to the shot. Adjust the opacity under **T**. A single Undo removes the group.
 
 The timing comes from a 30 fps shot. Keys retain their time offsets in seconds at other frame rates. The layer stops at the end of the composition. Leave six seconds of room for a complete light path. Use a clean plate for the finishing pass to avoid doubling an existing grade. This file runs in After Effects on the artist's machine. Deliver it as a file when the local app is unavailable.
+
+## Animate a title or logo
+
+Run [Logo Landing](assets/Logo-Landing.jsx) in After Effects. Use **Demo** to inspect the native lantern example without importing footage. For a shot, use one unlocked, visible, unparented 2D layer with joined Position dimensions. Set the resting position and scale first. Put the playhead at the desired entrance and choose **Apply**. Press **U** to review the rise, tilt and settle.
+
+The move spans 87 samples at 30 fps. **Fit** shortens the move for a shorter layer. **Fade in** hides the layer before the entrance. Turn it off if opacity belongs to another animation. Turn off **Tilt** to leave Rotation alone. The script checks all channels it would touch before writing any keys. If a required channel has keys or an expression, use a fresh precomp or select another layer. A single Undo reverts the operation.
 
 ## Check the file
 
