@@ -1,61 +1,67 @@
 # ![Minecraft Animation Skills](media/wordmark.svg)
 
 <p align="center">
-  <strong>Seven production skills and an optional shot notebook for Codex.</strong><br>
+  <strong>Seven production skills and an optional shot notebook for Codex and Claude.</strong><br>
   Plan a cut, fix a slipping grip, follow a character through a turn, and check the final export.
 </p>
 
 <p align="center">
   <a href="#install">Install</a> &nbsp;·&nbsp;
   <a href="#test-a-contact">Test a contact</a> &nbsp;·&nbsp;
+  <a href="#after-effects-keyframes">After Effects</a> &nbsp;·&nbsp;
   <a href="#choose-a-skill">Choose a skill</a> &nbsp;·&nbsp;
   <a href="#tools-and-credits">Tools &amp; credits</a>
 </p>
 
 ## Install
 
-Each skill pairs a short production guide with a local tool. Start with one skill, or install the set. You can try the storyboard without Blender.
+Start with one skill or install the whole set. The storyboard works without Blender. The After Effects script also runs on its own.
 
-### One skill from Codex
+| Where you work | Fastest start | How to call the skill |
+| --- | --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `python install.py --all --target codex` | `$minecraft-animation` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `python install.py --all --target claude` | `/minecraft-animation` |
+| [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) on the web or desktop | Upload an individual skill ZIP from the [release](https://github.com/CerealesMC/minecraft-animation-skills/releases/tag/v1.1.0) | Enable the skill and describe the shot. |
+| After Effects | [Download Impact Lights.jsx](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/Impact-Lights.jsx) | **File → Scripts → Run Script File** |
 
-Paste this into Codex to install the character animation skill. You need read access to this repository.
+### Codex and Claude Code
+
+[Download the repository](https://github.com/CerealesMC/minecraft-animation-skills/archive/refs/heads/main.zip), extract it and open a terminal next to `install.py`. Use Python 3.10 or later. Replace `python` with `python3` if needed. For both clients in one step, run
+
+```sh
+python install.py --all --target both
+```
+
+The installer copies guides, scripts and related assets into `~/.agents/skills` for Codex and `~/.claude/skills` for Claude Code. Only the Codex copy includes its picker metadata. Existing skill folders are skipped so your edits survive. Start a fresh session if a new command is missing.
+
+<details>
+<summary><strong>Choose specific skills, preview changes, or install in one project</strong></summary>
+
+```sh
+python install.py --list
+python install.py --production --target both --dry-run
+python install.py animation camera lighting --target claude
+python install.py --project "/path/to/your-project" --target both animation vfx
+```
+
+- `--production` installs seven production skills. `--all` includes the optional notebook. Codex remains the default target.
+- `--project` uses the existing project's `.agents/skills` and/or `.claude/skills` directories. `--dry-run` previews changes.
+- For a manual install, copy a skill folder from [skills](skills) to the appropriate location. Keep its scripts and assets with `SKILL.md`. Use one location per skill and client. To update a skipped skill, save any edits and move its old folder out of the search path before installing again.
+
+To install one skill through Codex with repository access, paste this prompt.
 
 ```text
 $skill-installer Install the skill from this directory.
 https://github.com/CerealesMC/minecraft-animation-skills/tree/main/skills/minecraft-animation
 ```
 
-### The full set
-
-[Download the ZIP](https://github.com/CerealesMC/minecraft-animation-skills/archive/refs/heads/main.zip), extract it, then open a terminal in the folder containing `install.py`. Run the following command with Python 3.10 or newer.
-
-```sh
-python install.py --all
-```
-
-Use `python3` if that is your Python 3 command. The installer copies the skill folders to `~/.agents/skills`. It skips existing folders and leaves your projects alone. In Codex, type `$minecraft-` to pick a skill. If the new skills are missing, restart Codex. [Codex skill locations and activation](https://learn.chatgpt.com/docs/build-skills)
-
-<details>
-<summary><strong>Choose individual skills, install for a project, or copy by hand</strong></summary>
-
-Run one of these alternatives from the extracted folder.
-
-```sh
-python install.py --list
-python install.py --production --dry-run
-python install.py --production
-python install.py animation camera lighting
-python install.py --project "/path/to/your-project" animation camera
-```
-
-- `--production` installs the seven production skills. `--all` adds the optional notebook.
-- `--dry-run` previews the destination without writing anything.
-- `--project` puts the selected folders in that project's `.agents/skills`. The project directory must exist.
-- To install manually, copy the folders you want from [skills](skills) into `~/.agents/skills` or the project's `.agents/skills`. Keep each `SKILL.md`, `agents` and `scripts` together.
-
-Choose one installation location per skill to avoid duplicate entries. To remove a skill, remove only its own folder from the chosen location. Preserve any edits before replacing it.
-
 </details>
+
+### Claude uploads
+
+In Claude, open **Customize → Skills**, choose **Upload a skill**, then upload one ZIP from the table below. Enable the skill and try “Plan a six-second shot with a hammer strike at frame 23.” Availability depends on workspace settings. A web session can review a plan or prepare files. Running Blender and After Effects requires access to those apps.
+
+To build the same individual archives locally, run `python install.py --all --zip-dir uploads`. Each ZIP has one folder containing its own `SKILL.md`. Use a fresh destination when rebuilding.
 
 ## Test a contact
 
@@ -77,24 +83,44 @@ python skills/minecraft-vfx/scripts/check_export.py shot.mp4 --fps 30 --frames 1
 
 Frame 1 starts at zero. At 30 fps, frame 23 starts at 0.733 seconds. Listen before moving the sound.
 
+## After Effects keyframes
+
+[**Download Impact Lights.jsx**](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/Impact-Lights.jsx) · [Read the script](skills/minecraft-vfx/assets/Impact-Lights.jsx)
+
+Open After Effects and choose **File → Scripts → Run Script File**. Pick **Demo** to build a six-second study. The cyan square shows the crystal’s actual screen path from *La fugueuse*. Select a layer and press **U** to inspect its keys. The demo uses native layers, masks and effects. It needs no footage or third-party plug-ins.
+
+![A cyan square follows the crystal's trajectory, with the warm strike and blue rebound isolated on a dark background.](media/keyframes.webp)
+
+| Preset | Playhead | What you can edit |
+| --- | --- | --- |
+| Brass | First hit | Amber burst with five opacity keys from the hammer strike. |
+| Ice | First bounce | Blue flash followed by a smaller echo ten source frames later. |
+| Crystal | Start | 181 Position and Scale samples including the return key, plus the glow envelope. |
+| Indigo | Start | Feathered blue vignette with a six-second opacity curve. |
+| Finish | Start | Adjustment layer with keyed Glow and Exposure. |
+
+For your shot, place the playhead, optionally select an unparented 2D layer and run the script again. Choose a preset and set its strength. A selected anchor gives the light its starting point. It samples once. Press **P** to adjust Position or **T** for Opacity. Crystal follows the example path until you change those keys. One Undo removes the new group.
+
+Timing follows the original 30 fps shot in seconds. At other rates some keys fall between frames. Leave room before and after the hit for the whole effect. The script was tested in After Effects 2022 with a 30 fps demo, a 24 fps portrait comp and a 60 fps boundary test.
+
 ## Choose a skill
 
 Click any name for its workflow, command examples and measurement limits.
 
-| Skill | When to use it |
-| --- | --- |
-| [`$minecraft-storyboard`](skills/minecraft-storyboard/SKILL.md) | Turn a premise into shots, check the timing and export After Effects markers. |
-| [`$minecraft-assets`](skills/minecraft-assets/SKILL.md) | Stage a readable set and inspect texture paths, filters and UVs. |
-| [`$minecraft-animation`](skills/minecraft-animation/SKILL.md) | Check a wrist, prop or planted foot between keyframes. Direct eyes and crowd reactions. |
-| [`$minecraft-camera`](skills/minecraft-camera/SKILL.md) | Compare a moving camera with a locked view and find where a subject leaves frame. |
-| [`$minecraft-lighting`](skills/minecraft-lighting/SKILL.md) | Separate a silhouette from its background and compare two patches across frames. |
-| [`$minecraft-vfx`](skills/minecraft-vfx/SKILL.md) | Tie particles and light to contact, then review cuts and loop timing. |
-| [`$minecraft-sound`](skills/minecraft-sound/SKILL.md) | Find a likely impact in a mix or isolated stem and check its timing by ear. |
-| [`$minecraft-shot-notes`](skills/minecraft-shot-notes/SKILL.md) | Keep feedback by project and revisit earlier decisions. The notebook starts empty. |
+| Skill | When to use it | Claude ZIP |
+| --- | --- | --- |
+| [`minecraft-storyboard`](skills/minecraft-storyboard/SKILL.md) | Turn a premise into shots, check the timing and export After Effects markers. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-storyboard.zip) |
+| [`minecraft-assets`](skills/minecraft-assets/SKILL.md) | Stage a readable set and inspect texture paths, filters and UVs. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-assets.zip) |
+| [`minecraft-animation`](skills/minecraft-animation/SKILL.md) | Check a wrist, prop or planted foot between keyframes. Direct eyes and crowd reactions. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-animation.zip) |
+| [`minecraft-camera`](skills/minecraft-camera/SKILL.md) | Compare a moving camera with a locked view and find where a subject leaves frame. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-camera.zip) |
+| [`minecraft-lighting`](skills/minecraft-lighting/SKILL.md) | Separate a silhouette from its background and compare two patches across frames. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-lighting.zip) |
+| [`minecraft-vfx`](skills/minecraft-vfx/SKILL.md) | Tie particles and light to contact, then review cuts and loop timing. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-vfx.zip) |
+| [`minecraft-sound`](skills/minecraft-sound/SKILL.md) | Find a likely impact in a mix or isolated stem and check its timing by ear. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-sound.zip) |
+| [`minecraft-shot-notes`](skills/minecraft-shot-notes/SKILL.md) | Keep feedback by project and revisit earlier decisions. The notebook starts empty. | [Download](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.1.0/minecraft-shot-notes.zip) |
 
 ### Work on your own scene
 
-Give Codex the file, the action and the frame range. Here’s a prompt for a project containing a file named `workshop.blend`.
+Give the assistant the file, the action and the frame range. Here’s a prompt for a project containing a file named `workshop.blend`.
 
 ```text
 $minecraft-animation In workshop.blend, the lever slips during frames 18–27.
@@ -106,7 +132,7 @@ The Blender checks read the scene without saving it. They measure points, angles
 
 ## Tools and credits
 
-The guides work independently. The timing and notebook scripts use Python 3.10+ with the standard library. Scene checks run inside [Blender](https://www.blender.org/download/) 5.x. The media checks use FFmpeg and FFprobe. After Effects is optional for opening the generated JSX markers.
+The guides work independently. The timing and notebook scripts use Python 3.10+ with the standard library. Scene checks run inside [Blender](https://www.blender.org/download/) 5.x. The media checks use FFmpeg and FFprobe. Use After Effects for the generated markers and editable lighting presets.
 
 **Used on *La fugueuse***
 

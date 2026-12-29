@@ -17,17 +17,20 @@
 *.aep
 *.aepx
 *.jsx
+!skills/minecraft-vfx/assets/Impact-Lights.jsx
 *.mov
 *.wav
 *.zip
 *.mp4
 *.webp
+!media/keyframes.webp
 renders/
 private/
 references/
 local/
 .agents/
 .codex/
+.claude/
 
 # Development tools
 __pycache__/

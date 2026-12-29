@@ -16,6 +16,14 @@ Identify the source, first visible instant and end of the effect. Review the cle
 
 Conform the plate rate and dimensions. In After Effects, verify the origin and vertical axis of any projected points against the actual layer. Separate plate, color, diffusion, impact and sound. Inspect alpha edges against dark and bright backgrounds. Review with the glow off, then with the final composite. Reopen any editable handoff and verify its linked media.
 
+## Apply editable lights in After Effects
+
+Use [Impact Lights](assets/Impact-Lights.jsx) for a keyed flash, two bounces, a moving glow, a vignette or a bloom and exposure pass. Run the file via **File → Scripts → Run Script File**. Select **Demo** for a self-contained six-second composition. It works without an imported movie. Press **U** with the desired layers selected to inspect the keys.
+
+For an existing composition, place the playhead on the impact for Brass or Ice, or at the start for the other presets. Select one unparented 2D layer to start a light at its current anchor, or use the composition center. The script samples the position once. Select the new layer and press **P** to adjust it. Crystal follows the example trajectory, so adapt its Position keys to the shot. Adjust the opacity under **T**. A single Undo removes the group.
+
+The timing comes from a 30 fps shot. Keys retain their time offsets in seconds at other frame rates. The layer stops at the end of the composition. Leave six seconds of room for a complete light path. Use a clean plate for the finishing pass to avoid doubling an existing grade. This file runs in After Effects on the artist's machine. Deliver it as a file when the local app is unavailable.
+
 ## Check the file
 
 Use Python 3.10+, FFmpeg and FFprobe from this skill directory.

@@ -1,8 +1,9 @@
-"""Install the selected Codex skills from this checkout. Python 3.10+, no downloads."""
+"""Install skills for Codex or Claude Code, or build individual upload ZIPs."""
 
 import argparse
 import shutil
 import tempfile
+import zipfile
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent / "skills"
@@ -10,12 +11,16 @@ PRODUCTION = ("storyboard", "assets", "animation", "camera", "lighting", "vfx", 
 AVAILABLE = (*PRODUCTION, "shot-notes")
 
 
-def source_files(skill):
-    """Copy just the entry point, interface and Python helpers."""
+def source_files(skill, client="codex"):
+    """Use a small allowlist. The Codex interface file is client-specific."""
     if skill.is_symlink() or skill.resolve().parent != SOURCE.resolve():
         raise ValueError(f"Expected a regular skill directory: {skill.name}")
     scripts = sorted((skill / "scripts").glob("*.py"))
-    files = [skill / "SKILL.md", skill / "agents/openai.yaml", *scripts]
+    files = [skill / "SKILL.md", *scripts]
+    if client == "codex":
+        files.append(skill / "agents/openai.yaml")
+    if skill.name == "minecraft-vfx":
+        files.append(skill / "assets/Impact-Lights.jsx")
     if not scripts:
         raise ValueError(f"No helper found for {skill.name}")
     for file in files:
@@ -40,6 +45,17 @@ def copy_skill(skill, files, parent):
         stage.rename(target)
 
 
+def package(skill, files, target):
+    """Write one reproducible archive with the skill folder at its root."""
+    with zipfile.ZipFile(target, "x", compression=zipfile.ZIP_DEFLATED) as archive:
+        for file in files:
+            entry = zipfile.ZipInfo(file.relative_to(SOURCE).as_posix())
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            data = file.read_bytes().replace(b"\r\n", b"\n")
+            archive.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     cli.add_argument("names", nargs="*", metavar="SKILL", help=", ".join(AVAILABLE))
@@ -51,11 +67,19 @@ def main():
         "--all", action="store_true", help="Include the optional shot notebook."
     )
     group.add_argument("--list", action="store_true", help="List skill names and exit.")
+    cli.add_argument(
+        "--target", choices=("codex", "claude", "both"),
+        help="Local client to install for. The default is codex.",
+    )
     scope = cli.add_mutually_exclusive_group()
+    scope.add_argument(
+        "--zip-dir", type=Path,
+        help="Build one standalone ZIP per skill for upload to Claude.",
+    )
     scope.add_argument(
         "--project",
         type=Path,
-        help="Install in an existing project's .agents/skills directory.",
+        help="Install in an existing project instead of the user home directory.",
     )
     scope.add_argument("--dest", type=Path, help="Set an explicit skills directory.")
     cli.add_argument(
@@ -77,26 +101,38 @@ def main():
         cli.error("Unknown skill. Choose from " + ", ".join(AVAILABLE))
     if args.project and not args.project.expanduser().is_dir():
         cli.error("The project directory must already exist.")
+    if args.zip_dir and args.target:
+        cli.error("--zip-dir is a separate export. Omit --target.")
+    if args.dest and args.target == "both":
+        cli.error("Use --project or the default home for two clients.")
     home = args.project.expanduser() if args.project else Path.home()
-    dest = (
-        args.dest.expanduser() if args.dest else home / ".agents" / "skills"
-    ).resolve()
+    roots = {"codex": ".agents", "claude": ".claude"}
+    clients = list(roots) if args.target == "both" else [args.target or "codex"]
     queue = []
-    for name in names:
-        src = SOURCE / ("minecraft-" + name)
-        files = source_files(src)
-        dst = dest / src.name
-        if dst.exists() or dst.is_symlink():
-            print(f"Skipped existing {dst}")
-            continue
+    for client in clients:
+        parent = args.zip_dir or args.dest or (home / roots[client] / "skills")
+        dest = parent.expanduser().resolve()
         if dest.is_relative_to(SOURCE.resolve()):
             cli.error("Choose a destination outside this checkout's skills folder.")
-        queue.append((src, files))
-    for skill, files in queue:
-        if not args.dry_run:
-            dest.mkdir(parents=True, exist_ok=True)
-            copy_skill(skill, files, dest)
-        print("Would install" if args.dry_run else "Installed", dest / skill.name)
+        for name in names:
+            src = SOURCE / ("minecraft-" + name)
+            files = source_files(src, "claude" if args.zip_dir else client)
+            dst = dest / (src.name + ".zip" if args.zip_dir else src.name)
+            if dst.exists() or dst.is_symlink():
+                print(f"Skipped existing {dst}")
+                continue
+            queue.append((src, files, dst))
+    for skill, files, dst in queue:
+        if args.dry_run:
+            print("Would package" if args.zip_dir else "Would install", dst)
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if args.zip_dir:
+            package(skill, files, dst)
+            print("Packaged", dst)
+        else:
+            copy_skill(skill, files, dst.parent)
+            print("Installed", dst)
 
 
 if __name__ == "__main__":

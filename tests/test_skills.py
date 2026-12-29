@@ -7,6 +7,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +75,68 @@ class LocalChecks(unittest.TestCase):
         self.assertTrue(
             (self.tmp / ".agents/skills/minecraft-lighting/SKILL.md").is_file()
         )
+
+    def test_two_clients_share_the_same_guides_and_helpers(self):
+        args = [ROOT / "install.py", "--project", self.tmp, "--all", "--target", "both"]
+        self.assertEqual(python(*args, "--dry-run").count("Would install"), 16)
+        self.assertEqual(list(self.tmp.iterdir()), [])
+        python(*args)
+        codex = self.tmp / ".agents/skills"
+        claude = self.tmp / ".claude/skills"
+        self.assertEqual(len(list(codex.iterdir())), 8)
+        self.assertEqual(len(list(claude.iterdir())), 8)
+        for skill in claude.iterdir():
+            guide = (skill / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("name: " + skill.name + "\n", guide)
+            self.assertIn("description: ", guide)
+            self.assertFalse((skill / "agents").exists())
+            self.assertTrue((codex / skill.name / "agents/openai.yaml").is_file())
+            for path in skill.rglob("*"):
+                if path.is_file():
+                    sibling = codex / path.relative_to(claude)
+                    self.assertEqual(sibling.read_bytes(), path.read_bytes())
+        marker = claude / "minecraft-camera/SKILL.md"
+        marker.write_text("custom instructions", encoding="utf-8")
+        self.assertEqual(python(*args).count("Skipped existing"), 16)
+        self.assertEqual(marker.read_text(encoding="utf-8"), "custom instructions")
+        helper = claude / "minecraft-storyboard/scripts/timing.py"
+        self.assertIn("24", python(helper, "--seconds", 1, "--fps", 24, "--json"))
+
+    def test_standalone_archives_and_conflicts(self):
+        tool = ROOT / "install.py"
+        target = self.tmp / "uploads"
+        args = [tool, "--all", "--zip-dir", target]
+        python(*args, "--dry-run")
+        self.assertFalse(target.exists())
+        python(*args)
+        self.assertEqual(len(list(target.glob("*.zip"))), 8)
+        for path in target.iterdir():
+            with zipfile.ZipFile(path) as archive:
+                self.assertIsNone(archive.testzip())
+                prefix = path.stem + "/"
+                self.assertIn(prefix + "SKILL.md", archive.namelist())
+                for name in archive.namelist():
+                    self.assertTrue(name.startswith(prefix))
+                    self.assertNotIn("..", name)
+                    self.assertNotIn("agents/", name)
+                if path.stem == "minecraft-vfx":
+                    self.assertIn(prefix + "assets/Impact-Lights.jsx", archive.namelist())
+                else:
+                    self.assertEqual(len(archive.namelist()), 2)
+        self.assertEqual(python(*args).count("Skipped existing"), 8)
+        python(*args, "--target", "both", ok=False)
+        python(tool, "--target", "both", "--dest", self.tmp, "camera", ok=False)
+
+    def test_ae_study_keys_and_script_syntax(self):
+        jsx = ROOT / "skills/minecraft-vfx/assets/Impact-Lights.jsx"
+        source = jsx.read_text(encoding="ascii")
+        coords = json.loads(re.search(r"var path = (\[.*?\]);", source, re.S)[1])
+        self.assertEqual(len(coords), 181)
+        self.assertEqual(coords[0], coords[-1])
+        self.assertIn("[23,15.4]", source)
+        self.assertIn("[135,11.2]", source)
+        if shutil.which("node"):
+            subprocess.run(["node", "--check"], input=source.encode("ascii"), check=True)
 
     def test_marker_timing_and_file_protection(self):
         jsx = self.tmp / "markers.jsx"

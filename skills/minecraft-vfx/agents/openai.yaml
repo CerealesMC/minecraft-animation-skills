@@ -1,4 +1,4 @@
 interface:
   display_name: "Minecraft · Effects & Delivery"
-  short_description: "Anchor effects and check timing on a finished export"
+  short_description: "Apply After Effects keyframes and check shot timing"
   default_prompt: "Use $minecraft-vfx to anchor sparks to the wheel, then check the final loop for timing jumps."
