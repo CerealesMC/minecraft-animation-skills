@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Camera"
+  short_description: "Check framing and compare a move with a fixed view"
+  default_prompt: "Use $minecraft-camera to compare the follow shot with a locked camera and flag where the rider leaves frame."

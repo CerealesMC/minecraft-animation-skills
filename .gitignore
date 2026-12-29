@@ -1,0 +1,43 @@
+# Local project notes, credentials and databases
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+*.key
+*.pem
+
+# Working files stay outside the distribution
+*.blend
+*.blend[0-9]*
+*.aep
+*.aepx
+*.jsx
+*.mov
+*.wav
+*.zip
+*.mp4
+*.webp
+renders/
+private/
+references/
+local/
+.agents/
+.codex/
+
+# Development tools
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Shot Notes"
+  short_description: "Keep review notes in your own local project database"
+  default_prompt: "Use $minecraft-shot-notes to find the latest camera feedback for my current project."

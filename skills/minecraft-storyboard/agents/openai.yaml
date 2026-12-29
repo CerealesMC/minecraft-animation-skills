@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Storyboard"
+  short_description: "Turn a story beat into shots and edit markers"
+  default_prompt: "Use $minecraft-storyboard to plan a 10-second bridge chase and mark the moment the rope snaps."

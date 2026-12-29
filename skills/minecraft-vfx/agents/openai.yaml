@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Effects & Delivery"
+  short_description: "Anchor effects and check timing on a finished export"
+  default_prompt: "Use $minecraft-vfx to anchor sparks to the wheel, then check the final loop for timing jumps."

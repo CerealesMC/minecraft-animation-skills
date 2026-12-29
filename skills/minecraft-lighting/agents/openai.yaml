@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Lighting"
+  short_description: "Compare subject contrast and light falloff across frames"
+  default_prompt: "Use $minecraft-lighting to compare my two backlit shots and keep the eyes readable as the character turns."

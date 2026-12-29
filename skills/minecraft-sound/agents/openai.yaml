@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Sound Design"
+  short_description: "Find a sound attack near a contact or edit point"
+  default_prompt: "Use $minecraft-sound to compare the latch click with the contact frame and adjust only that effect."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Character Animation"
+  short_description: "Fix grip, weight transfer, foot plants and eye lines"
+  default_prompt: "Use $minecraft-animation to check the prop grip through the swing and fix the release in a copy."

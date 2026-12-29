@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Sets & Props"
+  short_description: "Check set scale, pixel textures and asset choices"
+  default_prompt: "Use $minecraft-assets to check the village route and find the texture that looks blurred on the roof."
