@@ -12,6 +12,8 @@ Locate the active rig, controls and skin. Preserve a baseline and change a copy.
 - **Face.** Decide what the character has noticed. Test the eyes leading the head, check eyelids halfway through a blink, and uncover the eyes at the reaction. Keep the skin and animated facial features from doubling up.
 - **Crowd.** Start reactions from a visible cause. Offset head turns, weight shifts and first steps by distance and sight lines. Review the background silhouettes in motion.
 
+For a locked grip with a bent wrist, inspect the elbow and hand in profile and from the delivery camera. If installed, use `minecraft-pose-check` on that interval before approving the pose.
+
 ## Inspect a hold or plant
 
 Run from this skill directory with Blender 5.x. Each command opens a local file without saving it. Replace the example names with the scene's controls. Add `--ice` if the rig needs the installed Ice Cube extension to evaluate.

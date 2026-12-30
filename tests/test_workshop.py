@@ -1,4 +1,4 @@
-"""Check the six workshop skills using only bundled examples and tiny fixtures."""
+"""Check the seven workshop skills using only bundled examples and tiny fixtures."""
 from array import array
 import json
 import math
@@ -35,8 +35,8 @@ class Scratch(unittest.TestCase):
 class Workshop(Scratch):
     def test_install_one_group(self):
         args = [ROOT / "install.py", "--workshop", "--project", self.tmp, "--target", "both"]
-        self.assertEqual(python(*args).count("Installed"), 12)
-        self.assertEqual(python(*args).count("Skipped"), 12)
+        self.assertEqual(python(*args).count("Installed"), 14)
+        self.assertEqual(python(*args).count("Skipped"), 14)
         for client in (".claude", ".agents"):
             atlas = self.tmp / client / "skills" / ATLAS.name
             self.assertIn("OK workshop", python(atlas / "scripts/find.py", "--check"))

@@ -63,7 +63,7 @@ class LocalChecks(unittest.TestCase):
         self.assertEqual(len(list(dest.iterdir())), 7)
         self.assertEqual(edited.read_text(encoding="utf-8"), "Local edit")
         python(*args, "--all")
-        self.assertEqual(len(list(dest.iterdir())), 14)
+        self.assertEqual(len(list(dest.iterdir())), 15)
         self.assertFalse(list(dest.rglob("*.sqlite3")))
 
     def test_project_install_and_unknown_name(self):
@@ -77,13 +77,13 @@ class LocalChecks(unittest.TestCase):
 
     def test_two_clients_share_the_same_guides_and_helpers(self):
         args = [ROOT / "install.py", "--project", self.tmp, "--all", "--target", "both"]
-        self.assertEqual(python(*args, "--dry-run").count("Would install"), 28)
+        self.assertEqual(python(*args, "--dry-run").count("Would install"), 30)
         self.assertEqual(list(self.tmp.iterdir()), [])
         python(*args)
         codex = self.tmp / ".agents/skills"
         claude = self.tmp / ".claude/skills"
-        self.assertEqual(len(list(codex.iterdir())), 14)
-        self.assertEqual(len(list(claude.iterdir())), 14)
+        self.assertEqual(len(list(codex.iterdir())), 15)
+        self.assertEqual(len(list(claude.iterdir())), 15)
         for skill in claude.iterdir():
             guide = (skill / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn("name: " + skill.name + "\n", guide)
@@ -102,7 +102,7 @@ class LocalChecks(unittest.TestCase):
             )
         marker = claude / "minecraft-camera/SKILL.md"
         marker.write_text("custom instructions", encoding="utf-8")
-        self.assertEqual(python(*args).count("Skipped existing"), 28)
+        self.assertEqual(python(*args).count("Skipped existing"), 30)
         self.assertEqual(marker.read_text(encoding="utf-8"), "custom instructions")
         helper = claude / "minecraft-storyboard/scripts/timing.py"
         self.assertIn("24", python(helper, "--seconds", 1, "--fps", 24, "--json"))
@@ -114,7 +114,7 @@ class LocalChecks(unittest.TestCase):
         python(*args, "--dry-run")
         self.assertFalse(target.exists())
         python(*args)
-        self.assertEqual(len(list(target.glob("*.zip"))), 14)
+        self.assertEqual(len(list(target.glob("*.zip"))), 15)
         for path in target.iterdir():
             with zipfile.ZipFile(path) as archive:
                 self.assertIsNone(archive.testzip())
@@ -136,11 +136,14 @@ class LocalChecks(unittest.TestCase):
                 elif path.stem == "minecraft-motion-templates":
                     self.assertIn(prefix + "assets/poses.json", archive.namelist())
                     self.assertIn(prefix + "assets/Impact-Timing.jsx", archive.namelist())
+                elif path.stem == "minecraft-pose-check":
+                    self.assertEqual(set(archive.namelist()), {prefix + p for p in
+                                     ("SKILL.md", "scripts/pose_check.py", "scripts/review.py")})
                 elif path.stem == "minecraft-sound-sync":
                     self.assertIn(prefix + "assets/cues.csv", archive.namelist())
                 else:
                     self.assertEqual(len(archive.namelist()), 2)
-        self.assertEqual(python(*args).count("Skipped existing"), 14)
+        self.assertEqual(python(*args).count("Skipped existing"), 15)
         python(*args, "--target", "both", ok=False)
         python(tool, "--target", "both", "--dest", self.tmp, "camera", ok=False)
 

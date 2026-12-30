@@ -1,15 +1,16 @@
 # ![Minecraft Animation Skills](media/wordmark.svg)
 
 <p align="center">
-  <strong>Fourteen skills for animating and reviewing a Minecraft shot in Blender and After Effects.</strong><br>
+  <strong>Fifteen skills for animating and reviewing a Minecraft shot in Blender and After Effects.</strong><br>
   Find a gesture, inspect the key frames and try the timing on your own scene.
 </p>
 
 <p align="center">
-  <a href="https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.3.0/minecraft-animation-skills.zip"><strong>Download the kit</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.4.0/minecraft-animation-skills.zip"><strong>Download the kit</strong></a> &nbsp;·&nbsp;
   <a href="#install">Install</a> &nbsp;·&nbsp;
   <a href="#first-shot">First shot</a> &nbsp;·&nbsp;
   <a href="examples/README.md">22 boards</a> &nbsp;·&nbsp;
+  <a href="#check-a-wrist">Pose Check</a> &nbsp;·&nbsp;
   <a href="#motion-studies">Motion studies</a> &nbsp;·&nbsp;
   <a href="#after-effects">After Effects</a> &nbsp;·&nbsp;
   <a href="#skills">Skills</a> &nbsp;·&nbsp;
@@ -24,7 +25,7 @@ A skill is a short `SKILL.md` guide that tells an assistant how to approach one 
 
 ## Install
 
-[Download the full kit](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.3.0/minecraft-animation-skills.zip) or [pick one skill or JSX](https://github.com/CerealesMC/minecraft-animation-skills/releases/tag/v1.3.0). The kit includes all 14 skills and four Blender studies. You can read the [gallery](examples/README.md) without installing anything.
+[Download the full kit](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.4.0/minecraft-animation-skills.zip) or [pick one skill or JSX](https://github.com/CerealesMC/minecraft-animation-skills/releases/tag/v1.4.0). The kit includes all 15 skills and four Blender studies. You can read the [gallery](examples/README.md) without installing anything.
 
 Extract the folder and open a terminal beside `install.py`. Use Python 3.10 or later. If your system calls it `python3`, use that command instead.
 
@@ -38,7 +39,7 @@ python install.py --all --target both
 | [Codex CLI or IDE](https://learn.chatgpt.com/docs/build-skills) | `python install.py --all --target codex` | `$minecraft-shot-atlas arrow against a blade` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `python install.py --all --target claude` | `/minecraft-shot-atlas arrow against a blade` |
 
-For a client that accepts individual skill uploads, choose one `minecraft-*.zip` from the [release](https://github.com/CerealesMC/minecraft-animation-skills/releases/tag/v1.3.0). Upload a single skill at a time. Running Blender or After Effects requires access to those applications on your machine.
+For a client that accepts individual skill uploads, choose one `minecraft-*.zip` from the [release](https://github.com/CerealesMC/minecraft-animation-skills/releases/tag/v1.4.0). Upload a single skill at a time. Running Blender or After Effects requires access to those applications on your machine.
 
 The default locations are `~/.agents/skills` and `~/.claude/skills`. The installer skips existing folders. To update one skill, back up your edits, move the previous copy out of the search path and run the installer again. If a new skill is missing, start a fresh session.
 
@@ -53,7 +54,7 @@ python install.py animation camera lighting --target claude
 python install.py --all --zip-dir uploads
 ```
 
-- `--production` installs seven filmmaking guides. `--workshop` installs six tools for working from examples. `--all` includes both sets and the notebook.
+- `--production` installs seven filmmaking guides. `--workshop` installs seven tools for working from examples. `--all` includes both sets and the notebook.
 - `--project` uses an existing project directory. `--dry-run` previews changes. Codex is the default local client.
 - `--zip-dir` builds one portable skill per ZIP. Each archive has one named folder with its guide and helpers. Only Codex installs include picker metadata.
 - To install manually, copy a folder from [skills](skills) to the client's skills directory. Keep the assets and scripts beside the guide. Running local scene operations requires access to Blender or After Effects.
@@ -106,9 +107,26 @@ python skills/minecraft-shot-atlas/scripts/reader.py ../my-atlas/atlas.json
 
 Edit the observation, trial and check in your JSON, then rerun the reader command. Add `--lang fr` for French controls. Use `--append` and a new ID with the board builder for the next shot. Keep personal boards and notes outside the folders you share.
 
+## Check a wrist
+
+In *Vanadia*, the sword stayed in the hand while the wrist folded back. A grip check alone missed it. Across 85 samples of frames 152–173, peak wrist bend reached **93.9°**. Moving the lift to the shoulder and elbow brought the peak to **29.8°**. Those values describe one shot.
+
+**Codex** &nbsp; `$minecraft-pose-check` &nbsp; · &nbsp; **Claude Code** &nbsp; `/minecraft-pose-check`
+
+> Check the guard’s left wrist through the lift. Find the worst frame and show the frames around it with and without joint guides. Keep the first blade contact fixed.
+
+For a local Blender scene, replace the example rig name and frame numbers. Run from the kit root.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P skills/minecraft-pose-check/scripts/pose_check.py -- lift.blend --rig Guard --side left --start 152 --end 173 --subdivisions 4 --out lift.json
+python skills/minecraft-pose-check/scripts/review.py lift.json --movie lift.mp4 --first 152 --frames 152,163,167,173 --output wrist.html
+```
+
+Here the clip starts at Blender frame 152. Use `--first 1` for a film starting at frame 1. Omit `--movie` for a joint diagram. Add `--other revised.json --other-movie revised.mp4` to compare matching passes. The [guide](skills/minecraft-pose-check/SKILL.md) covers custom bone names, Ice Cube and prop markers. Keep review boards private when they include frames from your film.
+
 ## Motion studies
 
-[Download the four studies](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.3.0/minecraft-motion-studies.zip) or open [the practice folder](examples/motion-studies). Extract the ZIP and open `index.html` to scrub the poses offline. The four `.blend` files open directly in Blender 5.2.
+[Download the four studies](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.4.0/minecraft-motion-studies.zip) or open [the practice folder](examples/motion-studies). Extract the ZIP and open `index.html` to scrub the poses offline. The four `.blend` files open directly in Blender 5.2.
 
 | Hammer | Wing | Butterfly | Blade |
 | --- | --- | --- | --- |
@@ -133,7 +151,7 @@ The first command creates a new file. The second checks when the two evaluated m
 
 ## After Effects
 
-[Download Impact Timing](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.3.0/Impact-Timing.jsx) · [Impact Lights](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.3.0/Impact-Lights.jsx) · [Logo Landing](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.3.0/Logo-Landing.jsx)
+[Download Impact Timing](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.4.0/Impact-Timing.jsx) · [Impact Lights](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.4.0/Impact-Lights.jsx) · [Logo Landing](https://github.com/CerealesMC/minecraft-animation-skills/releases/download/v1.4.0/Logo-Landing.jsx)
 
 Run a JSX file with **File → Scripts → Run Script File**. Select an animated layer and press **U** to inspect its keys.
 
@@ -161,16 +179,17 @@ Click a name to read its instructions. Use the folder name after `$` in Codex or
 | --- | --- |
 | [Shot atlas](skills/minecraft-shot-atlas/SKILL.md) | Relevant studies with their frame numbers and an exercise. |
 | [Motion templates](skills/minecraft-motion-templates/SKILL.md) | Practice scenes built from sampled transforms and an editable impact diagram. |
+| [Pose Check](skills/minecraft-pose-check/SKILL.md) | Wrist and elbow bends, grip drift, camera warnings and an offline before/after board. |
 | [Acting](skills/minecraft-acting/SKILL.md) | A timing chart or a separate Blender guide for eyes, head, shoulders, brows and blink. Adapt the curves to your rig. |
 | [Continuity](skills/minecraft-continuity/SKILL.md) | Intersecting frames for named meshes or a prop report across a cut. |
 | [Lighting passes](skills/minecraft-lighting-passes/SKILL.md) | Cumulative lighting comparisons for one camera and pose. |
 | [Sound sync](skills/minecraft-sound-sync/SKILL.md) | A calibration track or a WAV review mix and placement report for supplied cues. |
 
-[Shot notes](skills/minecraft-shot-notes/SKILL.md) is the optional fourteenth skill. Save a correction by project and find it on the next pass. The notebook starts empty.
+[Shot notes](skills/minecraft-shot-notes/SKILL.md) is the optional notebook. Save a correction by project and find it on the next pass. The notebook starts empty.
 
 ## Find your own style
 
-The companion project, [Minecraft Animation Brain](https://github.com/CerealesMC/minecraft-animation-brain), includes a separate `minecraft-reference-scout` skill. Pick a framing choice and a timing choice from different boards. Combine them in one small exercise, then save the result to your own notebook. The fourteen skills here work independently.
+The companion project, [Minecraft Animation Brain](https://github.com/CerealesMC/minecraft-animation-brain), includes a separate `minecraft-reference-scout` skill. Pick a framing choice and a timing choice from different boards. Combine them in one small exercise, then save the result to your own notebook. The fifteen skills here work independently.
 
 ## Credits
 

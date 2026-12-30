@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Pose Check"
+  short_description: "Spot folded wrists, hidden arms and slipping props"
+  default_prompt: "Use $minecraft-pose-check to inspect arm poses and the prop grip through a shot, then show the frames that need review."

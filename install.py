@@ -8,7 +8,7 @@ from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent / "skills"
 PRODUCTION = ("storyboard", "assets", "animation", "camera", "lighting", "vfx", "sound")
-WORKSHOP = ("shot-atlas", "motion-templates", "acting", "continuity", "lighting-passes", "sound-sync")
+WORKSHOP = ("shot-atlas", "motion-templates", "acting", "continuity", "lighting-passes", "sound-sync", "pose-check")
 AVAILABLE = (*PRODUCTION, "shot-notes", *WORKSHOP)
 SCRIPTS = {
     "storyboard": ("timing.py",),
@@ -20,6 +20,7 @@ SCRIPTS = {
     "sound": ("onset.py",),
     "shot-notes": ("notes.py",),
     "acting": ("acting.py",),
+    "pose-check": ("pose_check.py", "review.py"),
     "continuity": ("continuity.py",),
     "lighting-passes": ("passes.py",),
     "motion-templates": ("build.py",),
@@ -115,7 +116,7 @@ def main():
     group.add_argument(
         "--all", action="store_true", help="Install production, notebook and workshop skills."
     )
-    group.add_argument("--workshop", action="store_true", help="Use just the six workshop skills.")
+    group.add_argument("--workshop", action="store_true", help="Use just the seven workshop skills.")
     group.add_argument("--list", action="store_true", help="List skill names and exit.")
     cli.add_argument(
         "--target", choices=("codex", "claude", "both"),
