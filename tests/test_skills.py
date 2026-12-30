@@ -12,7 +12,6 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CLIP = ROOT / "media" / "la-fugueuse.mp4"
 BLENDER = os.environ.get("BLENDER_BIN") or shutil.which("blender")
 MEDIA = shutil.which("ffmpeg") and shutil.which("ffprobe")
 
@@ -64,7 +63,7 @@ class LocalChecks(unittest.TestCase):
         self.assertEqual(len(list(dest.iterdir())), 7)
         self.assertEqual(edited.read_text(encoding="utf-8"), "Local edit")
         python(*args, "--all")
-        self.assertEqual(len(list(dest.iterdir())), 8)
+        self.assertEqual(len(list(dest.iterdir())), 14)
         self.assertFalse(list(dest.rglob("*.sqlite3")))
 
     def test_project_install_and_unknown_name(self):
@@ -78,13 +77,13 @@ class LocalChecks(unittest.TestCase):
 
     def test_two_clients_share_the_same_guides_and_helpers(self):
         args = [ROOT / "install.py", "--project", self.tmp, "--all", "--target", "both"]
-        self.assertEqual(python(*args, "--dry-run").count("Would install"), 16)
+        self.assertEqual(python(*args, "--dry-run").count("Would install"), 28)
         self.assertEqual(list(self.tmp.iterdir()), [])
         python(*args)
         codex = self.tmp / ".agents/skills"
         claude = self.tmp / ".claude/skills"
-        self.assertEqual(len(list(codex.iterdir())), 8)
-        self.assertEqual(len(list(claude.iterdir())), 8)
+        self.assertEqual(len(list(codex.iterdir())), 14)
+        self.assertEqual(len(list(claude.iterdir())), 14)
         for skill in claude.iterdir():
             guide = (skill / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn("name: " + skill.name + "\n", guide)
@@ -103,7 +102,7 @@ class LocalChecks(unittest.TestCase):
             )
         marker = claude / "minecraft-camera/SKILL.md"
         marker.write_text("custom instructions", encoding="utf-8")
-        self.assertEqual(python(*args).count("Skipped existing"), 16)
+        self.assertEqual(python(*args).count("Skipped existing"), 28)
         self.assertEqual(marker.read_text(encoding="utf-8"), "custom instructions")
         helper = claude / "minecraft-storyboard/scripts/timing.py"
         self.assertIn("24", python(helper, "--seconds", 1, "--fps", 24, "--json"))
@@ -115,7 +114,7 @@ class LocalChecks(unittest.TestCase):
         python(*args, "--dry-run")
         self.assertFalse(target.exists())
         python(*args)
-        self.assertEqual(len(list(target.glob("*.zip"))), 8)
+        self.assertEqual(len(list(target.glob("*.zip"))), 14)
         for path in target.iterdir():
             with zipfile.ZipFile(path) as archive:
                 self.assertIsNone(archive.testzip())
@@ -128,9 +127,20 @@ class LocalChecks(unittest.TestCase):
                 if path.stem == "minecraft-vfx":
                     for filename in ("Impact-Lights.jsx", "Logo-Landing.jsx"):
                         self.assertIn(prefix + "assets/" + filename, archive.namelist())
+                elif path.stem == "minecraft-shot-atlas":
+                    atlas = json.loads(archive.read(prefix + "assets/atlas.json"))
+                    self.assertEqual(atlas["edition"], "workshop")
+                    for row in atlas["shots"]:
+                        self.assertIn(prefix + "assets/" + row["board"], archive.namelist())
+                    self.assertIn(prefix + "assets/index.html", archive.namelist())
+                elif path.stem == "minecraft-motion-templates":
+                    self.assertIn(prefix + "assets/poses.json", archive.namelist())
+                    self.assertIn(prefix + "assets/Impact-Timing.jsx", archive.namelist())
+                elif path.stem == "minecraft-sound-sync":
+                    self.assertIn(prefix + "assets/cues.csv", archive.namelist())
                 else:
                     self.assertEqual(len(archive.namelist()), 2)
-        self.assertEqual(python(*args).count("Skipped existing"), 8)
+        self.assertEqual(python(*args).count("Skipped existing"), 14)
         python(*args, "--target", "both", ok=False)
         python(tool, "--target", "both", "--dest", self.tmp, "camera", ok=False)
 
@@ -236,10 +246,29 @@ class LocalChecks(unittest.TestCase):
 
 @unittest.skipUnless(MEDIA, "FFmpeg and FFprobe required")
 class MediaChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # No source film is needed. Dark patch, moving mark and one contact click.
+        tmp = tempfile.TemporaryDirectory(prefix="media checks ")
+        cls.addClassCleanup(tmp.cleanup)
+        cls.clip = Path(tmp.name) / "sample.mov"
+        run(
+            "ffmpeg", "-nostdin", "-v", "error", "-n",
+            "-f", "lavfi", "-i", "color=gray:size=384x216:rate=30:duration=6",
+            "-f", "lavfi", "-i", "color=white:size=32x16:rate=30:duration=6",
+            "-f", "lavfi", "-i",
+            "aevalsrc=if(between(n\\,35200\\,35350)\\,0.78\\,0):s=48000:d=6",
+            "-filter_complex", "[0]drawbox=x=145:y=68:w=54:h=48:color=black:t=fill[d];"
+            "[d][1]overlay=x=2*n:y=180[v]",
+            "-map", "[v]", "-map", "2:a", "-c:v", "libx264",
+            "-crf", "8", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", "-ac", "2",
+            cls.clip,
+        )
+
     def test_export(self):
         args = [
             script("vfx"),
-            CLIP,
+            self.clip,
             "--fps",
             30,
             "--frames",
@@ -252,17 +281,17 @@ class MediaChecks(unittest.TestCase):
         self.assertEqual(data["frames"], 180)
         self.assertEqual(data["warnings"], [])
         self.assertGreater(data["seam"]["last_to_first"], 0)
-        python(script("vfx"), CLIP, "--fps", 25, ok=False)
+        python(script("vfx"), self.clip, "--fps", 25, ok=False)
 
     def test_sound(self):
-        event = json.loads(python(script("sound"), CLIP, "--frame", 23, "--json"))
+        event = json.loads(python(script("sound"), self.clip, "--frame", 23, "--json"))
         self.assertAlmostEqual(event["track_time_s"], 22 / 30, places=5)
         self.assertLess(abs(event["offset_ms"]), 12)
 
     def test_light(self):
         args = [
             script("lighting"),
-            CLIP,
+            self.clip,
             "--frames",
             109,
             110,

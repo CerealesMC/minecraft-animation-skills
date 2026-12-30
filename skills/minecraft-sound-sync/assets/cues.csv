@@ -1,0 +1,10 @@
+cue,frame,file,anchor_ms,gain_db,pan,bias_ms
+step,16,wood.wav,117,-6,0.16,0
+spark,128,spark.wav,105,-6,-0.34,0
+release,197,string.wav,71,-2,-0.23,0
+boot,240,landing.wav,102,-3,0.06,0
+brace,247,stone.wav,83,-6,0.26,0
+parry,265,steel.wav,42,0,-0.14,0
+splinter,321,splinter.wav,181,-2,-0.10,0
+grip,388,leather.wav,109,-5,0.05,0
+crest,460,seal.wav,48,-7,0.00,0

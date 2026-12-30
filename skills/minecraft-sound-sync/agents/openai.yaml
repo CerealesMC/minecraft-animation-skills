@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Sound sync"
+  short_description: "Line up Foley peaks with animation frames"
+  default_prompt: "Use $minecraft-sound-sync to build a click track for the landing and place the recorded hits at their measured peaks."

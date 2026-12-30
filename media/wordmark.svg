@@ -1,41 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 156" width="1200" height="156" role="img" aria-labelledby="heading description">
-  <title id="heading">Minecraft Animation Skills</title>
-  <desc id="description">A clapperboard with an amber cube, the project title and a mint animation curve.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 158" width="1200" height="158" role="img" aria-labelledby="name desc">
+  <title id="name">Minecraft Animation Skills</title>
+  <desc id="desc">An open lime cube with an animation curve linking a dark lead-in to three bright poses.</desc>
   <defs>
-    <linearGradient id="slate" x1="0%" y1="0%" x2="100%" y2="12%">
-      <stop stop-color="#101923"/><stop offset=".7" stop-color="#142033"/><stop offset="1" stop-color="#142d3a"/>
-    </linearGradient>
-    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <path d="M0 .5H22M.5 0V22" fill="none" stroke="#6995a8" stroke-opacity=".16"/>
-    </pattern>
-    <pattern id="ruler" width="44" height="12" patternUnits="userSpaceOnUse">
-      <path d="M.5 0V12M11.5 0V4M22.5 0V4M33.5 0V4" stroke="#688592" stroke-width="1.3"/>
-    </pattern>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="20" height="20"><circle fill="#41464c" cx="10" cy="10" r="1.3"/></pattern>
   </defs>
-  <rect width="1200" height="156" rx="16" fill="url(#slate)"/>
-  <g transform="translate(38 29)">
-    <path fill="#24394c" stroke="#87e5df" stroke-width="4" stroke-linejoin="round" d="M3 35H99V95H3Z"/>
-    <path d="M1 35H101V49H1Z" fill="#87e5df"/>
-    <path d="M23 35H35L25 49H13ZM52 35H64L54 49H42ZM81 35H93L83 49H71Z" fill="#142333"/>
-    <g transform="rotate(-13 2 32)">
-      <path fill="#f0f6f7" d="M1 15H101V30H1Z"/>
-      <path fill="#142333" d="M12 15H24L34 30H22ZM41 15H53L63 30H51ZM70 15H82L92 30H80Z"/>
-    </g>
-    <path fill="#ffce88" d="M51 55 68 64 51 73 34 64Z"/>
-    <path fill="#f79958" d="M34 64 51 73V90L34 81Z"/>
-    <path fill="#dd623f" d="M68 64 51 73V90L68 81Z"/>
-    <path stroke="#5a7c8b" stroke-width="3" d="M13 72H24M78 72H89"/>
+  <rect width="1200" height="158" rx="16" fill="#101216"/>
+  <g transform="translate(40,27) scale(.78)" fill="#d2f96b"><path d="M60 3 116 30 60 58 4 30ZM4 43 54 69 54 132 4 106ZM65 69 116 43 116 106 65 132 65 114 100 96 100 81 65 99Z"/></g>
+  <g font-family="Arial,Helvetica,sans-serif" font-weight="700">
+    <text x="166" y="55" font-size="17" fill="#d2f96b" letter-spacing="3.7">CODEX  /  CLAUDE CODE  /  BLENDER</text>
+    <text x="163" y="116" font-size="56" letter-spacing="-2.1" fill="#f5f7f1">Minecraft Animation Skills</text>
   </g>
-  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
-    <text x="174" y="63" font-size="18" fill="#86e5df" letter-spacing="4.7">CODEX  /  CLAUDE  /  BLENDER</text>
-    <text x="171" y="119" font-size="56" letter-spacing="-1.6" fill="#f4f7f8">Minecraft Animation <tspan fill="#ffc080">Skills</tspan></text>
-  </g>
-  <g transform="translate(932 23)">
-    <rect width="228" height="110" fill="url(#grid)"/>
-    <rect width="228" height="12" fill="url(#ruler)"/>
-    <path d="M0 91C52 91 56 35 113 35S171 81 228 81" stroke="#89e5df" fill="none" stroke-width="3.5"/>
-    <path d="M113 12V110" stroke="#ffb670" stroke-width="2" stroke-opacity=".5"/>
-    <path d="M113 45 103 35 113 25 123 35Z" fill="#ffb670" stroke="#142333" stroke-width="2"/>
-    <path d="M0 98 -7 91 0 84 7 91ZM228 88 221 81 228 74 235 81Z" fill="#c0e9e8"/>
-  </g>
+  <rect x="858" y="18" width="302" height="124" fill="url(#dots)"/>
+  <path d="M873 103 C955 103 962 46 1011 46 S1074 86 1145 86" stroke="#d2f96b" fill="none" stroke-width="3"/>
+  <path d="M1011 25V133" stroke="#d2f96b" stroke-width="1.5" opacity=".45"/>
+  <g fill="#f1f3ee" stroke="#101216" stroke-width="2"><path d="M873 94 882 103 873 112 864 103Z M1145 77 1154 86 1145 95 1136 86Z"/><path fill="#d2f96b" d="M1011 33 1024 46 1011 59 998 46Z"/></g>
 </svg>

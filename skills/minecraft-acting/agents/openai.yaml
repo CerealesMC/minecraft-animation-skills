@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Acting"
+  short_description: "Offset gaze, head turn, shoulders and eyelids"
+  default_prompt: "Use $minecraft-acting to stage the courier noticing a moving light before turning to face it."

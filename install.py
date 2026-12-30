@@ -8,20 +8,66 @@ from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent / "skills"
 PRODUCTION = ("storyboard", "assets", "animation", "camera", "lighting", "vfx", "sound")
-AVAILABLE = (*PRODUCTION, "shot-notes")
+WORKSHOP = ("shot-atlas", "motion-templates", "acting", "continuity", "lighting-passes", "sound-sync")
+AVAILABLE = (*PRODUCTION, "shot-notes", *WORKSHOP)
+SCRIPTS = {
+    "storyboard": ("timing.py",),
+    "assets": ("inventory.py",),
+    "animation": ("contact.py",),
+    "camera": ("framing.py",),
+    "lighting": ("contrast.py",),
+    "vfx": ("check_export.py",),
+    "sound": ("onset.py",),
+    "shot-notes": ("notes.py",),
+    "acting": ("acting.py",),
+    "continuity": ("continuity.py",),
+    "lighting-passes": ("passes.py",),
+    "motion-templates": ("build.py",),
+    "sound-sync": ("sync.py",),
+    "shot-atlas": ("build_board.py", "find.py", "reader.py"),
+}
+ASSETS = {
+    "minecraft-vfx": ("Impact-Lights.jsx", "Logo-Landing.jsx"),
+    "minecraft-shot-atlas": ("atlas.json", "index.html"),
+    "minecraft-motion-templates": ("poses.json", "Impact-Timing.jsx"),
+    "minecraft-sound-sync": ("cues.csv",),
+}
 
 
 def source_files(skill, client="codex"):
     """Use a small allowlist. The Codex interface file is client-specific."""
     if skill.is_symlink() or skill.resolve().parent != SOURCE.resolve():
         raise ValueError(f"Expected a regular skill directory: {skill.name}")
-    scripts = sorted((skill / "scripts").glob("*.py"))
+    scripts = [skill / "scripts" / s for s in SCRIPTS[skill.name.removeprefix("minecraft-")]]
     files = [skill / "SKILL.md", *scripts]
     if client == "codex":
         files.append(skill / "agents/openai.yaml")
-    if skill.name == "minecraft-vfx":
-        for script in ("Impact-Lights.jsx", "Logo-Landing.jsx"):
-            files.append(skill / "assets" / script)
+    for filename in ASSETS.get(skill.name, ()):
+        files.append(skill / "assets" / filename)
+    if skill.name == "minecraft-shot-atlas":
+        import hashlib
+        import json
+        import re
+        atlas = skill / "assets" / "atlas.json"
+        if atlas.parent.is_symlink() or atlas.is_symlink() or not atlas.resolve().is_relative_to(skill.resolve()):
+            raise ValueError("Expected a local atlas file.")
+        data = json.loads(atlas.read_text(encoding="utf-8"))
+        if data.get("edition") != "workshop" or not data.get("shots"):
+            raise ValueError("The bundled atlas must be the workshop edition.")
+        if any(s.get("kind") != "study" or "url" in s for s in data["sources"]):
+            raise ValueError("Expected workshop studies only.")
+        for row in data["shots"]:
+            sheet = row["board"]
+            if not re.fullmatch(r"boards/[a-z][a-z0-9-]{1,46}[.]jpg", sheet):
+                raise ValueError("Unexpected board name.")
+            photo = atlas.parent / sheet
+            if photo.is_symlink() or photo.parent.is_symlink() or not photo.resolve().is_relative_to(skill.resolve()):
+                raise ValueError("Expected a local study image.")
+            if hashlib.sha256(photo.read_bytes()).hexdigest() != row["sha256"]:
+                raise ValueError(f"Study image has changed: {sheet}")
+            files.append(photo)
+        if len(files) != len(set(files)):
+            raise ValueError("Duplicate board in catalog.")
     if not scripts:
         raise ValueError(f"No helper found for {skill.name}")
     for file in files:
@@ -53,7 +99,9 @@ def package(skill, files, target):
             entry = zipfile.ZipInfo(file.relative_to(SOURCE).as_posix())
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
-            data = file.read_bytes().replace(b"\r\n", b"\n")
+            data = file.read_bytes()
+            if file.suffix != ".jpg":
+                data = data.replace(b"\r\n", b"\n")
             archive.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED)
 
 
@@ -65,8 +113,9 @@ def main():
         "--production", action="store_true", help="Install the seven production skills."
     )
     group.add_argument(
-        "--all", action="store_true", help="Include the optional shot notebook."
+        "--all", action="store_true", help="Install production, notebook and workshop skills."
     )
+    group.add_argument("--workshop", action="store_true", help="Use just the six workshop skills.")
     group.add_argument("--list", action="store_true", help="List skill names and exit.")
     cli.add_argument(
         "--target", choices=("codex", "claude", "both"),
@@ -89,14 +138,14 @@ def main():
         help="Preview destinations without writing files.",
     )
     args = cli.parse_args()
-    if args.names and (args.all or args.production or args.list):
+    if args.names and (args.all or args.production or args.workshop or args.list):
         cli.error("Use individual names or one group flag.")
     if args.list:
         print("\n".join("minecraft-" + s for s in AVAILABLE))
         return
-    picks = AVAILABLE if args.all else PRODUCTION if args.production else args.names
+    picks = AVAILABLE if args.all else PRODUCTION if args.production else WORKSHOP if args.workshop else args.names
     if not picks:
-        cli.error("Choose skills by name, or use --production, --all or --list.")
+        cli.error("Choose skills by name, or use --production, --workshop, --all or --list.")
     names = list(dict.fromkeys(s.removeprefix("minecraft-") for s in picks))
     if any(n not in AVAILABLE for n in names):
         cli.error("Unknown skill. Choose from " + ", ".join(AVAILABLE))

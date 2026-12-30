@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Continuity"
+  short_description: "Locate first contact and check props across cuts"
+  default_prompt: "Use $minecraft-continuity to check when the arrow touches the shield, then inspect what happens to the shield across the cut."

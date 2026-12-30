@@ -1,0 +1,1039 @@
+{
+  "schema": 1,
+  "language": "en",
+  "edition": "workshop",
+  "sources": [
+    {
+      "id": "hall",
+      "title": "Vanadia",
+      "author": "CerealesMC",
+      "kind": "study",
+      "rate": "30/1",
+      "pixel": [
+        2560,
+        1080
+      ]
+    },
+    {
+      "id": "forge",
+      "title": "La fugueuse",
+      "author": "CerealesMC",
+      "kind": "study",
+      "rate": "30/1",
+      "pixel": [
+        2160,
+        1000
+      ]
+    },
+    {
+      "id": "canal",
+      "title": "Le raccourci",
+      "author": "CerealesMC",
+      "kind": "study",
+      "rate": "30/1",
+      "pixel": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "id": "fairy",
+      "title": "FairyNetwork",
+      "author": "CerealesMC",
+      "kind": "study",
+      "rate": "30/1",
+      "pixel": [
+        1920,
+        816
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "blade-contact",
+      "source": "hall",
+      "topic": "timing",
+      "skill": "minecraft-continuity",
+      "board": "boards/blade-contact.jpg",
+      "template": "parry",
+      "frames": [
+        264,
+        265,
+        268
+      ],
+      "title": "Where did the arrow hit?",
+      "labels": [
+        "Gap",
+        "Contact",
+        "Sparks"
+      ],
+      "ask": "The flash hides a miss.",
+      "look": "The bolt clears the edge at 264. In the scene the first intersecting frame is 265. Debris spreads past the blade by 268.",
+      "try": "Disable the flash. Check the evaluated tip and blade from 264 through 269. Put the peak light one frame after the first contact.",
+      "check": "At 265 the tip and edge meet. Check separation again at 269 in the side view.",
+      "tags": [
+        "parry",
+        "sword",
+        "arrow",
+        "blade",
+        "clash",
+        "collision",
+        "deflection",
+        "contact",
+        "hit",
+        "spark",
+        "timing"
+      ],
+      "seconds": [
+        8.7667,
+        8.8,
+        8.9
+      ],
+      "cell": [
+        544,
+        230
+      ],
+      "sha256": "a2fea883640ff252f7abcff176fd7446e73ff5a02d596a34333e5a69c0eee4e6"
+    },
+    {
+      "id": "raised-hammer",
+      "source": "forge",
+      "topic": "posing",
+      "skill": "minecraft-animation",
+      "board": "boards/raised-hammer.jpg",
+      "template": "strike",
+      "frames": [
+        4,
+        14,
+        19
+      ],
+      "title": "Keep a grip on the handle",
+      "labels": [
+        "Lift",
+        "Peak",
+        "Turn"
+      ],
+      "ask": "The prop feels glued to the glove.",
+      "look": "A short section of shaft shows below the fist. The hammer rises outside the hairline before it turns inward.",
+      "try": "Pose the thumb first. Use a grip pivot inside the fist. Draw the arc of the head through all three keys.",
+      "check": "Can you see the butt of the handle? Check from the side that the glove never slides along the shaft.",
+      "tags": [
+        "hand",
+        "grip",
+        "wrist",
+        "hammer",
+        "hold",
+        "glove",
+        "handle",
+        "anticipation",
+        "thumb"
+      ],
+      "seconds": [
+        0.1,
+        0.4333,
+        0.6
+      ],
+      "cell": [
+        544,
+        252
+      ],
+      "sha256": "44ee5327c2818b93916715df2af3b8408c9e69abca2b920a86742db3f3997457"
+    },
+    {
+      "id": "anvil",
+      "source": "forge",
+      "topic": "timing",
+      "skill": "minecraft-motion-templates",
+      "board": "boards/anvil.jpg",
+      "template": "strike",
+      "frames": [
+        23,
+        25,
+        31
+      ],
+      "title": "Two frames of weight",
+      "labels": [
+        "Strike",
+        "Compression",
+        "Release"
+      ],
+      "ask": "The hit has no weight.",
+      "look": "The hammer lands at 23. The cube flattens at 25. Both eyes clear the handle by 31.",
+      "try": "Pin the base of the cube and let the shoulders finish the stroke after the tool stops. Try moving only the recovery two frames later.",
+      "check": "Scrub the contact at half speed. No bright gap should open under the cube.",
+      "tags": [
+        "hammer",
+        "strike",
+        "impact",
+        "squash",
+        "compression",
+        "face",
+        "recoil",
+        "timing",
+        "sparks"
+      ],
+      "seconds": [
+        0.7333,
+        0.8,
+        1.0
+      ],
+      "cell": [
+        544,
+        252
+      ],
+      "sha256": "5441c44d028dbb63429260a396d910b59cb2fa52070614e026de4a30cb253881"
+    },
+    {
+      "id": "empty-fist",
+      "source": "forge",
+      "topic": "acting",
+      "skill": "minecraft-acting",
+      "board": "boards/empty-fist.jpg",
+      "frames": [
+        107,
+        113,
+        119
+      ],
+      "title": "Let the hand miss",
+      "labels": [
+        "Reach",
+        "Close",
+        "Escape"
+      ],
+      "ask": "Every part reacts at once.",
+      "look": "The thumb reaches the glowing block. The fingers close below it and the mouth opens as it rises away.",
+      "try": "Mark the last reachable frame. Close the fingers on empty air, then lift the eyebrows before the chin follows.",
+      "check": "Cover the mouth. Can the hand and eyes alone tell you the catch failed?",
+      "tags": [
+        "hand",
+        "fingers",
+        "grab",
+        "miss",
+        "acting",
+        "surprise",
+        "expression",
+        "glance",
+        "prop",
+        "face",
+        "eyes"
+      ],
+      "seconds": [
+        3.5333,
+        3.7333,
+        3.9333
+      ],
+      "cell": [
+        544,
+        252
+      ],
+      "sha256": "d168b3625823f29ff8c653a16bda4f477187bae8dc89a381cc59d041634dc8c1"
+    },
+    {
+      "id": "forge-loop",
+      "source": "forge",
+      "topic": "timing",
+      "skill": "minecraft-animation",
+      "board": "boards/forge-loop.jpg",
+      "template": "strike",
+      "frames": [
+        171,
+        180,
+        4
+      ],
+      "title": "Cross the loop seam",
+      "labels": [
+        "Gather",
+        "Last frame",
+        "Next pass"
+      ],
+      "ask": "The loop stops for a beat.",
+      "look": "The hammer leaves the anvil at the end and continues upward on the next pass. Frame 4 here follows the wrap to 1.",
+      "try": "Treat the pose at 1 as a key at 181. Compare the spacing of the tool through 179, 180, 1 and 2.",
+      "check": "Play three passes. Watch the tool and hair separately for a repeated pose or a change of direction.",
+      "tags": [
+        "loop",
+        "cycle",
+        "seam",
+        "hammer",
+        "speed",
+        "reset",
+        "gesture"
+      ],
+      "seconds": [
+        5.6667,
+        5.9667,
+        0.1
+      ],
+      "cell": [
+        544,
+        252
+      ],
+      "sha256": "ab2f6cead4ac272971cd1e1c304994dcffffbfe050d8aad1e4a681b46ee4d8d9"
+    },
+    {
+      "id": "canal-takeoff",
+      "source": "canal",
+      "topic": "camera",
+      "skill": "minecraft-camera",
+      "board": "boards/canal-takeoff.jpg",
+      "frames": [
+        75,
+        106,
+        137
+      ],
+      "title": "Wait for the jump",
+      "labels": [
+        "Roof",
+        "Drop",
+        "Bridge"
+      ],
+      "ask": "The chase camera moves before takeoff.",
+      "look": "At the roof edge the wings are folded. The view shifts behind the flier as the canal replaces the roof. The bridge frames the spread.",
+      "try": "Keep a roof corner in frame until the trailing foot clears it. Turn downstream on the descent.",
+      "check": "In a small preview you should see the last support and both wing tips before the bridge.",
+      "tags": [
+        "flight",
+        "wing",
+        "elytra",
+        "launch",
+        "jump",
+        "follow",
+        "camera",
+        "reveal",
+        "bridge",
+        "tracking",
+        "dive"
+      ],
+      "seconds": [
+        2.4667,
+        3.5,
+        4.5333
+      ],
+      "cell": [
+        544,
+        306
+      ],
+      "sha256": "e914ce1b249f686ccd1fe9fd95d6cc6d196b4db106d7742bc6d122ae06ba4dd4"
+    },
+    {
+      "id": "wing-skim",
+      "source": "canal",
+      "topic": "effects",
+      "skill": "minecraft-motion-templates",
+      "board": "boards/wing-skim.jpg",
+      "template": "bank",
+      "frames": [
+        167,
+        182,
+        191
+      ],
+      "title": "One wing touches the water",
+      "labels": [
+        "Roll",
+        "Skim",
+        "Lift"
+      ],
+      "ask": "Spray floats beside the wing.",
+      "look": "The flier banks under the bridge. The low tip touches the canal while the other wing stays high. The trail extends behind the low tip.",
+      "try": "In the bank study, watch 180–185 from the wide camera. Trace the lowest vertex in world space. Emit spray only during its pass through the surface.",
+      "check": "The first drop should start under the tip. The wake should remain on the river as the wing climbs.",
+      "tags": [
+        "elytra",
+        "flight",
+        "wing",
+        "tip",
+        "water",
+        "river",
+        "wake",
+        "canal",
+        "bank",
+        "splash",
+        "spray",
+        "contact"
+      ],
+      "seconds": [
+        5.5333,
+        6.0333,
+        6.3333
+      ],
+      "cell": [
+        544,
+        306
+      ],
+      "sha256": "b91cd5393d6161df8e27346e47d3b0661cb53507792878b7e0fcf2afba8ab937"
+    },
+    {
+      "id": "roof-gap",
+      "source": "canal",
+      "topic": "camera",
+      "skill": "minecraft-storyboard",
+      "board": "boards/roof-gap.jpg",
+      "frames": [
+        432,
+        463,
+        477
+      ],
+      "title": "Show how far the jump is",
+      "labels": [
+        "Arrive",
+        "Airborne",
+        "Land"
+      ],
+      "ask": "A cut hides where the second actor came from.",
+      "look": "Two roofs have different trim. The second actor leaves the red side and lands beside the first on the blue side. Both ledges stay visible.",
+      "try": "Pull back while the first actor celebrates. Stage the second jump on one screen axis.",
+      "check": "Freeze the middle pose. Both the takeoff and landing spots should fit in the frame.",
+      "tags": [
+        "pair",
+        "jump",
+        "geography",
+        "camera",
+        "distance",
+        "reveal",
+        "rooftops",
+        "landing",
+        "scale"
+      ],
+      "seconds": [
+        14.3667,
+        15.4,
+        15.8667
+      ],
+      "cell": [
+        544,
+        306
+      ],
+      "sha256": "4cdf5f93f4594cd8fb39fce59be8feac2916d109d705d31f5403534b1121de18"
+    },
+    {
+      "id": "second-drop",
+      "source": "canal",
+      "topic": "acting",
+      "skill": "minecraft-storyboard",
+      "board": "boards/second-drop.jpg",
+      "frames": [
+        512,
+        522,
+        527
+      ],
+      "title": "Pay off a small prop",
+      "labels": [
+        "Drift",
+        "Touch",
+        "Slip"
+      ],
+      "ask": "A visual joke has no setup.",
+      "look": "A petal settles above the goggles. Five frames later the lenses cover the eyes, echoing the launch pose at 22. The friend still holds the carrot.",
+      "try": "Establish the moving hinge early. On the repeat, give the trigger a clear patch of sky and keep the other gesture small.",
+      "check": "Watch silently. Does the petal read before the goggles fall?",
+      "tags": [
+        "prop",
+        "gag",
+        "comedy",
+        "goggles",
+        "callback",
+        "drop",
+        "reaction",
+        "eyes",
+        "petal",
+        "face"
+      ],
+      "seconds": [
+        17.0333,
+        17.3667,
+        17.5333
+      ],
+      "cell": [
+        544,
+        306
+      ],
+      "sha256": "830d667e4f512975bf89fabe6daaa119094624e078594ad6ef5e7ca8e1dd1d62"
+    },
+    {
+      "id": "follow-the-blue",
+      "source": "fairy",
+      "topic": "camera",
+      "skill": "minecraft-camera",
+      "board": "boards/follow-the-blue.jpg",
+      "frames": [
+        87,
+        112,
+        141
+      ],
+      "title": "Hand focus to a face",
+      "labels": [
+        "Wings",
+        "Look",
+        "Face"
+      ],
+      "ask": "A focus pull feels arbitrary.",
+      "look": "The butterfly starts sharp near the light. The eyes become readable as the figure turns. The lamp slides toward the left edge.",
+      "try": "Mark the first eye turn. Move focus from the insect to the eyes through that beat. Keep a strip of the lamp in the foreground.",
+      "check": "At half size can you tell what the figure is looking at during the focus pull?",
+      "tags": [
+        "rack",
+        "focus",
+        "transition",
+        "camera",
+        "butterfly",
+        "eyes",
+        "depth",
+        "portrait"
+      ],
+      "seconds": [
+        2.8667,
+        3.7,
+        4.6667
+      ],
+      "cell": [
+        544,
+        231
+      ],
+      "sha256": "f7c64b021b3f9f921d9fef7cbf6c73db9c932b37e3da34a04c1499411a04e9de"
+    },
+    {
+      "id": "crystal-landing",
+      "source": "fairy",
+      "topic": "timing",
+      "skill": "minecraft-motion-templates",
+      "board": "boards/crystal-landing.jpg",
+      "template": "relay",
+      "frames": [
+        163,
+        178,
+        191
+      ],
+      "title": "Let the crystal answer",
+      "labels": [
+        "Descend",
+        "Land",
+        "Light"
+      ],
+      "ask": "The glow arrives before the touch.",
+      "look": "The wings open above the crystal. The feet land at 178. The upper facets brighten by 191.",
+      "try": "Keep the landing locked. Test the response at 179 and at 191 without changing the flight.",
+      "check": "At full speed, does the crystal appear to respond to the landing? Recheck the profile with the glow off.",
+      "tags": [
+        "butterfly",
+        "landing",
+        "wing",
+        "glow",
+        "light",
+        "crystal",
+        "wand",
+        "contact",
+        "delay",
+        "relay"
+      ],
+      "seconds": [
+        5.4,
+        5.9,
+        6.3333
+      ],
+      "cell": [
+        544,
+        231
+      ],
+      "sha256": "ab7d73ed303094a7a04b10b63710e6f872fc11131fe9535362dbf393cfd2b625"
+    },
+    {
+      "id": "soften-the-face",
+      "source": "fairy",
+      "topic": "acting",
+      "skill": "minecraft-acting",
+      "board": "boards/soften-the-face.jpg",
+      "frames": [
+        219,
+        231,
+        257
+      ],
+      "title": "The smile comes last",
+      "labels": [
+        "Notice",
+        "Blink",
+        "Smile"
+      ],
+      "ask": "The expression changes like a switch.",
+      "look": "The gaze drops. At 231 both lids are closed and the mouth has just turned. The eyes reopen on the crystal.",
+      "try": "Hold the brow on the far side one beat longer. Ease the corners of the mouth through the blink.",
+      "check": "Compare the first and last eyes with the mouth covered, then watch the whole face at delivery size.",
+      "tags": [
+        "acting",
+        "rigid",
+        "eyes",
+        "eyebrows",
+        "expression",
+        "face",
+        "blink",
+        "smile",
+        "gaze",
+        "lids"
+      ],
+      "seconds": [
+        7.2667,
+        7.6667,
+        8.5333
+      ],
+      "cell": [
+        544,
+        231
+      ],
+      "sha256": "3fd10e71fb0e10eeb38cd19a9aec1174c7eba405cd7fa39a47984bfc05380565"
+    },
+    {
+      "id": "wand-arc",
+      "source": "fairy",
+      "topic": "posing",
+      "skill": "minecraft-animation",
+      "board": "boards/wand-arc.jpg",
+      "frames": [
+        279,
+        296,
+        325
+      ],
+      "title": "Give the cast a base",
+      "labels": [
+        "Plant",
+        "Turn",
+        "Extend"
+      ],
+      "ask": "The arm does all the work.",
+      "look": "The boots are visible below the bent body. The hand turns the crystal outward. The camera tilts up as the arm extends.",
+      "try": "Key the feet and chest first. Bring the wrist through later. Use a path to check the gap between the tip and the crown.",
+      "check": "Scrub before the tilt. Do the boots slide? Freeze the release and read the staff in silhouette.",
+      "tags": [
+        "cast",
+        "wand",
+        "spell",
+        "hand",
+        "wrist",
+        "foot",
+        "plant",
+        "release",
+        "silhouette",
+        "camera",
+        "tilt"
+      ],
+      "seconds": [
+        9.2667,
+        9.8333,
+        10.8
+      ],
+      "cell": [
+        544,
+        231
+      ],
+      "sha256": "bed8bb945a33fda1e48159c24ace6b29e7a2b3b3c1576373a775eb7ffc92a1fd"
+    },
+    {
+      "id": "sunrise",
+      "source": "fairy",
+      "topic": "lighting",
+      "skill": "minecraft-lighting-passes",
+      "board": "boards/sunrise.jpg",
+      "frames": [
+        385,
+        412,
+        440
+      ],
+      "title": "Reveal a city in stages",
+      "labels": [
+        "Portal",
+        "Facade",
+        "Roofs"
+      ],
+      "ask": "The whole town gets brighter at once.",
+      "look": "A blue portal lights the lower plaza. A golden streak climbs toward the central opening. Different faces of the buildings catch the light as the camera rises.",
+      "try": "Keep exposure fixed. Animate a shadow boundary from the opening to the roofs. Compare a pass with the ambient fill alone.",
+      "check": "Look at the same tower in all three frames. Does the lit side stay different from the side in shadow?",
+      "tags": [
+        "city",
+        "castle",
+        "environment",
+        "sun",
+        "daylight",
+        "lighting",
+        "light",
+        "change",
+        "reveal",
+        "architecture",
+        "buildings",
+        "shadow",
+        "scale"
+      ],
+      "seconds": [
+        12.8,
+        13.7,
+        14.6333
+      ],
+      "cell": [
+        544,
+        231
+      ],
+      "sha256": "356181fb0de4d6c3bd3a6f50ba5ce688ed555317072899ad6c654e26ca550f52"
+    },
+    {
+      "id": "wing-wipe",
+      "source": "fairy",
+      "topic": "effects",
+      "skill": "minecraft-vfx",
+      "board": "boards/wing-wipe.jpg",
+      "frames": [
+        464,
+        502,
+        512
+      ],
+      "title": "Use the wing as a wipe",
+      "labels": [
+        "Return",
+        "Approach",
+        "Cover"
+      ],
+      "ask": "The transition looks pasted on.",
+      "look": "A blue shape returns beside the staff, crosses the face and expands into a soft edge across the camera.",
+      "try": "Move the insect through a near plane in the same screen direction. Place the cut under the widest part of the wing.",
+      "check": "Step through both sides of the cut. Check for one-frame holes around the silhouette and a reversal of travel.",
+      "tags": [
+        "butterfly",
+        "transition",
+        "wing",
+        "wipe",
+        "cut",
+        "foreground",
+        "occlusion",
+        "logo",
+        "scale"
+      ],
+      "seconds": [
+        15.4333,
+        16.7,
+        17.0333
+      ],
+      "cell": [
+        544,
+        231
+      ],
+      "sha256": "6a792d09063ff3850c3b1b589bc154d31edc68d7bfcbdbab45ce837bdcbbcc8a"
+    },
+    {
+      "id": "bow-window",
+      "source": "hall",
+      "topic": "camera",
+      "skill": "minecraft-camera",
+      "board": "boards/bow-window.jpg",
+      "frames": [
+        84,
+        118,
+        147
+      ],
+      "title": "Aim past the foreground",
+      "labels": [
+        "Window",
+        "Draw",
+        "Target"
+      ],
+      "ask": "The distant actor disappears behind the bow.",
+      "look": "The shaft enters from screen left. A figure sits within the warm opening beyond the courtyard. A band of dark floor separates the two.",
+      "try": "Place the target first. Slide the bow sideways in the camera view until its axis leads to the figure. Move the lens a little and check again.",
+      "check": "At thumbnail size you should still see the head inside the opening as the shot closes.",
+      "tags": [
+        "shot",
+        "bow",
+        "arrow",
+        "threat",
+        "target",
+        "foreground",
+        "scale",
+        "parallax",
+        "light",
+        "silhouette",
+        "depth",
+        "camera"
+      ],
+      "seconds": [
+        2.7667,
+        3.9,
+        4.8667
+      ],
+      "cell": [
+        544,
+        230
+      ],
+      "sha256": "7e64f4f991822b69143dcad130f806f86c34f31c393fa606bc97ea9e6ebddcba"
+    },
+    {
+      "id": "draw-and-release",
+      "source": "hall",
+      "topic": "sound",
+      "skill": "minecraft-sound-sync",
+      "board": "boards/draw-and-release.jpg",
+      "frames": [
+        194,
+        197,
+        201
+      ],
+      "title": "Put the snap on the release",
+      "labels": [
+        "Hold",
+        "Loose",
+        "After"
+      ],
+      "ask": "The sound leads the hand.",
+      "look": "A taut line cuts past the eye. The release is keyed at 197. The bow clears the eye line as the shot blurs.",
+      "try": "In the cue sheet, align the transient inside the sound to 197. Trim or pad the lead-in without moving the attack.",
+      "check": "Solo the string against the silent picture. At 30 fps and 48 kHz the release starts at sample 313600, counting from zero.",
+      "tags": [
+        "bow",
+        "string",
+        "release",
+        "sound",
+        "design",
+        "snap",
+        "audio",
+        "timing",
+        "foley",
+        "recoil",
+        "eye"
+      ],
+      "seconds": [
+        6.4333,
+        6.5333,
+        6.6667
+      ],
+      "cell": [
+        544,
+        230
+      ],
+      "sha256": "8ba76867956373bc60e0d26305f6b941957fad8c2e8efe6b308fa2bbed1a4252"
+    },
+    {
+      "id": "arrow-run",
+      "source": "hall",
+      "topic": "camera",
+      "skill": "minecraft-camera",
+      "board": "boards/arrow-run.jpg",
+      "frames": [
+        209,
+        214,
+        219
+      ],
+      "title": "Keep a point through a fast pan",
+      "labels": [
+        "Chase",
+        "Pass",
+        "Reveal"
+      ],
+      "ask": "The bolt gets lost in the pan.",
+      "look": "The orange point travels across the cool slits of the hall. The warm target appears to the right just before the cut.",
+      "try": "Track the tip in screen space. Offset the look target in the direction of travel. Let a vertical support cross behind it.",
+      "check": "Watch once at speed, then inspect without blur. Is the target visible before the cut?",
+      "tags": [
+        "tracking",
+        "camera",
+        "arrow",
+        "flight",
+        "speed",
+        "pursuit",
+        "pan",
+        "follow",
+        "blur",
+        "target"
+      ],
+      "seconds": [
+        6.9333,
+        7.1,
+        7.2667
+      ],
+      "cell": [
+        544,
+        230
+      ],
+      "sha256": "c03c44a64bad2b16c84d0a09713dd34f2252bef77fbcad04e5d0eb0ce772801f"
+    },
+    {
+      "id": "light-crosses",
+      "source": "hall",
+      "topic": "lighting",
+      "skill": "minecraft-lighting-passes",
+      "board": "boards/light-crosses.jpg",
+      "frames": [
+        222,
+        225,
+        230
+      ],
+      "title": "Carry the danger across the face",
+      "labels": [
+        "Neutral",
+        "First light",
+        "Across"
+      ],
+      "ask": "A moving source lights the whole set equally.",
+      "look": "The cheek on screen left warms first. The bright patch moves toward the opposite eye as the jaw drops.",
+      "try": "Keep the lens and exposure fixed. Compare ambient light, the moving source and the small eye light in order, at 225 and 230.",
+      "check": "Follow the same cheek and a piece of background. The highlight should travel while the background stays quiet.",
+      "tags": [
+        "light",
+        "lighting",
+        "face",
+        "cheek",
+        "reflection",
+        "fire",
+        "eye",
+        "interactive",
+        "torch",
+        "glow",
+        "warm",
+        "lighting-passes"
+      ],
+      "seconds": [
+        7.3667,
+        7.4667,
+        7.6333
+      ],
+      "cell": [
+        544,
+        230
+      ],
+      "sha256": "272f5b40941c9b6b2f37d99bfc0f228b4ffecc951f6b2ab74f88d661ab1e480c"
+    },
+    {
+      "id": "boot-sync",
+      "source": "hall",
+      "topic": "sound",
+      "skill": "minecraft-sound-sync",
+      "board": "boards/boot-sync.jpg",
+      "frames": [
+        239,
+        240,
+        247
+      ],
+      "title": "Two steps, two different beats",
+      "labels": [
+        "Air",
+        "First sole",
+        "Brace"
+      ],
+      "ask": "Both boots sound like one stomp.",
+      "look": "The first boot comes down in the near plane. The second plant at 247 braces the turn towards the blade.",
+      "try": "Mute the score. Set two cues at 240 and 247. Give the first step more wood and leave the short second attack clear of the clash.",
+      "check": "At 30 fps the two anchors are 233 ms apart. Listen at normal speed with the music back in.",
+      "tags": [
+        "sound",
+        "design",
+        "audio",
+        "timing",
+        "foley",
+        "two",
+        "feet",
+        "foot",
+        "contacts",
+        "steps",
+        "boot",
+        "pace",
+        "landing",
+        "weight"
+      ],
+      "seconds": [
+        7.9333,
+        7.9667,
+        8.2
+      ],
+      "cell": [
+        544,
+        230
+      ],
+      "sha256": "3c22ff4e435cbfd07ebaa47e7494590bf9f4dbe1b2bf306802f021e9ade74e88"
+    },
+    {
+      "id": "afterglow",
+      "source": "hall",
+      "topic": "effects",
+      "skill": "minecraft-vfx",
+      "board": "boards/afterglow.jpg",
+      "frames": [
+        321,
+        326,
+        340
+      ],
+      "title": "Finish the projectile’s journey",
+      "labels": [
+        "Wood",
+        "Scatter",
+        "Cool"
+      ],
+      "ask": "The projectile vanishes on a cut.",
+      "look": "The hot point hits a plank. Fragments rise away from it. A few bright flecks remain around the shaft as the tip cools.",
+      "try": "Fix the point to the board. Let the tail vibrate. Stop emission first, dim the reflected patch next and leave the last embers room to fall.",
+      "check": "Hide the particles. The arrow should still appear stuck in the plank and the ember should fade in place.",
+      "tags": [
+        "embers",
+        "sparks",
+        "smoke",
+        "afterglow",
+        "arrow",
+        "fire",
+        "vfx",
+        "residual",
+        "light",
+        "wood",
+        "consequence"
+      ],
+      "seconds": [
+        10.6667,
+        10.8333,
+        11.3
+      ],
+      "cell": [
+        544,
+        230
+      ],
+      "sha256": "0cfd00ea29cf71de11eac107d25e7dd748d5ef8f8443ef7ee394b01ff63c2b72"
+    },
+    {
+      "id": "offered-hand",
+      "source": "hall",
+      "topic": "acting",
+      "skill": "minecraft-continuity",
+      "board": "boards/offered-hand.jpg",
+      "frames": [
+        357,
+        380,
+        390
+      ],
+      "title": "Make room for the helping hand",
+      "labels": [
+        "Guard",
+        "Offer",
+        "Take"
+      ],
+      "ask": "A weapon crosses the person being rescued.",
+      "look": "The blade leaves the space between the faces. A palm appears below the eye line. The smaller figure takes the hand.",
+      "try": "Move the blade on the outside arc. Test it against the head from 356 to 364. Hold the open hand before the second character moves.",
+      "check": "In side view the blade must clear the head. In camera the hands should meet below both faces.",
+      "tags": [
+        "hand",
+        "rescue",
+        "sword",
+        "clipping",
+        "head",
+        "contact",
+        "collision",
+        "interaction",
+        "pair",
+        "staging",
+        "gaze",
+        "reaction"
+      ],
+      "seconds": [
+        11.8667,
+        12.6333,
+        12.9667
+      ],
+      "cell": [
+        544,
+        230
+      ],
+      "sha256": "e2dd4b4d6ab757708b66193b10f7963b820a11c1ffe17a50364db99cc877f81d"
+    }
+  ]
+}

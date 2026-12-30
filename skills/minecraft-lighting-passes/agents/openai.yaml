@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Lighting passes"
+  short_description: "Show what each light contributes to the same shot"
+  default_prompt: "Use $minecraft-lighting-passes to render the same expression with and without the moving reflection and note what changes."

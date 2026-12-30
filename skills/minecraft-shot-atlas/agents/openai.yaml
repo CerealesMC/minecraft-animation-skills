@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft · Shot atlas"
+  short_description: "Look up annotated three-frame shot studies"
+  default_prompt: "Use $minecraft-shot-atlas to find one relevant shot study, inspect its board and propose a test for my scene."
