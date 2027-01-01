@@ -27,3 +27,21 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 Pick the prop's longitudinal local axis. For a custom rig specify the wrist with `--bone`. On a compatible hand the extra angle compares the shaft with the line across the finger bases. An intentional tilt is valid. Compare changes over the interval that should stay fixed.
 
 Without a prop, the tool tracks the bone head or its tail with `--tail`. Distances use the chosen reference space. A control can be stable while the sole slides. For an obstacle, the report separates actual surface crossings from `bounds_only` samples. Overlapping boxes can mean empty space or a fully enclosed mesh. For fast motion, narrow the interval and try `--subdivisions 8` or higher. Inspect the mesh between keys even when no crossing was sampled.
+
+## Read a rolling sole
+
+Watch one step in profile against a fixed floor mark. When a rigid boot rocks forward, its lowest edge changes. Keep the heel in place until the sole lies flat. Let the toe own the next part. Comparing those two different edges directly can invent a slide the width of the boot.
+
+Run the mesh check in a fresh Blender process. With the `stride` study from `minecraft-motion-templates`, the near boot bears weight from 21 to 44. On a production mesh use its actual name and contact interval.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/sole.py -- stride.blend --mesh "Lead boot" --start 21 --end 44 --subdivisions 4 --out plant.json
+```
+
+- The horizontal floor is at world Z zero. For a rigid moving floor, add `--support Deck --floor 0.5` if its top is at local Z 0.5. Distances then use Deck units. For a combined body, pass `--vertices 12 14 16 18` with your own evaluated sole indices. Geometry and vertex order must stay stable.
+- The tool samples evaluated vertices. `--tolerance` sets the vertical contact band. `--edge-band` selects points close to the lowest edge. A landing is the first sampled contact after air. A foot already down in the first sample has no new landing there. Below-plane samples stay separate.
+- `largest_drift` measures the farthest horizontal excursion of a vertex since its current continuous contact began. A missing comparison returns `null`. Inspect turns separately. A pivot in place can hold the center while each corner moves. Slopes, flexible floors and changing topology need a different test.
+- If two clean frames hide a gap, increase subdivisions. Try a flat-sole key at the actual transfer time, then retest the same samples. Check the final image with shadows and blur. Record the result and any uncertainty.
+- If drift peaks at takeoff, rerun the same frame range with a narrower vertical tolerance and inspect the edge in the delivery camera. A foot already rising can remain inside the first tolerance band for a fraction of a frame. Keep both readings and the image scale with your notes.
+
+For a following group, mark who saw the cue. Give the leader a clear hold and every follower a different recovery, such as a wing catch, opposite foot or short hop. Watch the last silhouette while the first starts moving again.

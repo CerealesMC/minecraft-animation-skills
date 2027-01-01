@@ -2,7 +2,7 @@
 
 Open [the player](index.html) after extracting the whole folder. No server, login or add-on is required. Select a study, use the arrow keys to step, or play it at full, half or quarter speed. **Keys** shows the sampled poses. The player holds for six extra frames when a loop ends. This pause is only for inspection.
 
-These four files are exercises rebuilt from selected motion keys. Each one uses a simple new stage, editable meshes, independent actions, lights and a camera. No production scene, character rig, map, soundtrack or full film is included. All frame numbers below are one-based at 30 fps.
+Four exercises ship as practice files. Build the last two with [Stride](#stride) and [Glance](#glance) below. Each one uses a simple new stage, editable meshes, independent actions, lights and a camera. No production scene, character rig, map, soundtrack or full film is included. Frames start at 1. Stride and Glance run at 60 fps. The other four exercises run at 30 fps.
 
 | Study | Blender file | Selected frames | What to look for |
 | --- | --- | --- | --- |
@@ -10,6 +10,8 @@ These four files are exercises rebuilt from selected motion keys. Each one uses 
 | La fugueuse | [strike.blend](strike.blend) | 8–43 | Compare the hang at 14 with the approach at 22. The hammer meets its target at 23. Compression peaks at 25. |
 | Le raccourci | [bank.blend](bank.blend) | 167–194 | Watch the lower wing at the surface and the opposite tip in silhouette. The wide view makes both visible. |
 | FairyNetwork | [relay.blend](relay.blend) | 158–205 | The visitor brakes and lands. The crystal responds later. Try offsetting only that light. |
+| À la file | [Build stride](#stride) | 21–68 | Follow the heel and toe across the marks before the other foot takes the weight. |
+| À la file | [Build glance](#glance) | 511–575 | Shift the eyes before the turn and watch the mouth follow. |
 
 ## In Blender
 
@@ -41,7 +43,7 @@ Run [Impact-Timing.jsx](Impact-Timing.jsx) through **File → Scripts → Run Sc
 
 ## Motion data
 
-[poses.json](poses.json) holds just the sampled curves. The first column is a source frame, followed by XYZ position in study coordinates, a WXYZ quaternion and XYZ scale. The camera replaces scale with lens in millimetres on a 36 mm sensor and two shifts. To regenerate a study, run the builder bundled with the minecraft-motion-templates skill from its own folder.
+[poses.json](poses.json) holds just the sampled curves. The first column is a source frame, followed by XYZ position, a WXYZ quaternion and XYZ scale. A child track uses its parent’s coordinate system. In Glance, Gaze follows Blink, which follows Head. The camera replaces scale with lens in millimetres on a 36 mm sensor and two shifts. To regenerate a study, run the builder bundled with the minecraft-motion-templates skill from its own folder.
 
 ```sh
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/build.py -- parry --start 1 --stretch 2 --out slow.blend
@@ -50,3 +52,35 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 In the slower version contact moves to 33. The command uses the bundled curves. The separate `--poses` option accepts a **single-study export** from the atlas. Keep the four-study library intact.
 
 CerealesMC · Minecraft Animation Skills
+
+## Stride
+
+Open the [60 fps walk](index.html#stride) from the full download. Step through the mint heel at 21, the flat sole at 32 and the transfer to the second foot at 44. The camera moves, so use the floor marks to judge slip.
+
+This exercise uses a pair of teaching shapes and the beat spacing of *À la file*. Rebuild it locally from the root of this repository. The first command creates a fresh file. The second samples quarter frames and compares each supporting vertex with its own earlier position.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P skills/minecraft-motion-templates/scripts/build.py -- stride --out stride.blend
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P skills/minecraft-animation/scripts/sole.py -- stride.blend --mesh "Lead boot" --start 21 --end 44 --subdivisions 4 --out stride-report.json
+```
+
+Expect one continuous contact and a change of supporting edge around 32. Try raising the mint boot slightly at 32 and repeat the test with a different output name. Can you see the same gap in a side view?
+
+## Glance
+
+[![Study head reacting to an amber signal](previews/glance-cover.jpg)](index.html#glance)
+
+Open [the player](index.html#glance) from the extracted folder. Select **Glance** and slow it to half speed. At 525 the eyelids close. By 535 both pupils are visible again. At 545 an amber cue appears to the left. Look for the eyes moving first, then the tilt of the head and the change in the mouth.
+
+Run this from the repository root with Blender 5.2 on your PATH.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P skills/minecraft-motion-templates/scripts/build.py -- glance --out glance.blend
+```
+
+- Move **Gaze** along its local X axis. It drives both pupils. On this stage keep X between −0.11 and +0.11 so the pupils stay inside the whites.
+- **Gaze** is a child of **Blink**. **Blink** and the separate closed **Lids** inherit **Head**. Keep the two lid actions together if you retime the blink.
+- Select **Head** in the Dope Sheet. Shift the keys from 551 onward four frames later. Keep **Signal** and **Gaze** fixed. Play both versions and compare the instant when you understand what the character has noticed.
+- Set the end frame to 579 to include the delayed keys. Cover the mouth and watch once more.
+
+The motion uses the timing of *À la file* on a new mechanical head. The visual cue replaces a sound so the exercise works silently. The transforms belong to this study. To apply it to another rig, transfer the intervals and check the result through that shot’s camera.

@@ -37,3 +37,7 @@ python scripts/reader.py ../../../my-study/atlas.json
 The last command creates an HTML snapshot beside the custom index. Rebuild after edits. Add `--lang fr` for French controls. Put your own index outside all shared folders if the studies are private.
 
 Edit the three labels, the visible evidence, the trial and the check in that separate JSON file. Use `--append` with a new ID to add another entry there. Each entry is reviewed manually. The board contains three stills and has no audio. Keep personal indexes local unless you have permission to distribute their images. This is retrieval at request time. It does not train the model.
+
+## Compare a walk and a reaction
+
+Look up `sole-roll` for the weight transfer, `duck-echo` for the imitation, `soft-glance` for the cue, `passing-the-step` for the group and `last-in-line` for the camera. The À la file boards use 60 fps. Use elapsed seconds when comparing their intervals with a 30 fps source. The `stride` pose export rebuilds a short foot exercise with new geometry.

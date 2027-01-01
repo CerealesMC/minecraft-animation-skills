@@ -53,6 +53,12 @@ butterfly papillon insecte
 flash glow eclat lueur halo
 crowd foule troupe groupe figurants
 jump leap sauter saut
+duck duckling ducklings bird birds caneton canetons oiseau oiseaux
+walk walking gait stride demarche marche foulee
+heel toe sole soles semelle semelles talon pointe
+gaze pupils pupil eyes regard yeux pupille pupilles
+wobble mimic copy imitate imitation imiter rattraper vaciller
+follower followers file groupe troupe group flock retardataire
 goggles lunettes
 """.strip().splitlines()
 IGNORED = set("a an the on off and in at to with of for how do i my from it in this is or la le les un une des du dans sur et au en de que qui mon ma les pour comment avec il me l d qu je quand plus trop fait ca bien".split())

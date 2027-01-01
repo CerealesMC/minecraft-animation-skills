@@ -21,3 +21,9 @@ python scripts/contrast.py plan.mp4 --frames 12 15 18 --subject 42 28 10 17 --ba
 ```
 
 Omit `--frames` for a still. Pick patches that keep covering the same surfaces. The script downsamples to a fixed grid and reports grayscale codes from 0 to 255, signed median difference and the fraction near white. A negative difference means the subject patch is darker. Read those numbers as a comparison of SDR display renders. They cannot determine physical illumination, visual appeal or where the viewer looks.
+
+## Let a small jump read
+
+In a sunlit clearing, look for a stable patch of ground behind the shoes and a different value behind the airborne silhouette. Check the same frame in color and grayscale. If yellow feathers merge with yellow grass, try a cooler background plane or a gap in the reeds before adding another light.
+
+Keep the sun direction across the cut. Compare both sides of a turning face and the shadow under the feet in the same render. Test a broad, low bounce for the eyes. Lower it until the dark pupil remains legible and the two facial planes still separate. Check the shoulder, the far cheek and the top plane for clipping.

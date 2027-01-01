@@ -20,3 +20,9 @@ Copy the CSV to a working folder. Give each row a unique name, a one-based conta
 - Read `timing.json`. It records placement, source offsets, trims and the common gain applied to avoid sample clipping. First sample = round((frame − 1) × 48000 / fps). Rates can be fractions.
 - Check `review.wav` against the action once dry and again with ambience. Use `--stems` to isolate cues. If a sound masks the beat, adjust that cue and use a fresh output folder. Leave loudness mastering to the final mix.
 - Report any intentional delay separately from the measured frame. Never ship a calibration track as a finished soundtrack.
+
+## Match a moving group
+
+Rebuild footfall times after retiming the body. A step begins at the first load on the floor. Track heel and toe through the rock as one contact. The frame of a new landing and the first sample in a recording can differ. Align the intended attack inside the clip with the landmark. In a 60 fps edit at 48 kHz, frame 21 begins at sample 16000, counting from zero.
+
+Listen once with the music muted. Thin out background steps that mask the leader. For a reaction to an unseen group, place a distinctive call before the eyes shift, then check the answering motion in picture. Preserve intentional silence during flight.

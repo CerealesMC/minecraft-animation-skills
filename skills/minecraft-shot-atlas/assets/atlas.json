@@ -46,6 +46,17 @@
         1920,
         816
       ]
+    },
+    {
+      "id": "path",
+      "title": "À la file",
+      "author": "CerealesMC",
+      "kind": "study",
+      "rate": "60/1",
+      "pixel": [
+        2560,
+        1440
+      ]
     }
   ],
   "shots": [
@@ -1034,6 +1045,337 @@
         230
       ],
       "sha256": "e2dd4b4d6ab757708b66193b10f7963b820a11c1ffe17a50364db99cc877f81d"
+    },
+    {
+      "id": "sole-roll",
+      "source": "path",
+      "topic": "posing",
+      "skill": "minecraft-animation",
+      "board": "boards/sole-roll.jpg",
+      "frames": [
+        21,
+        32,
+        44
+      ],
+      "title": "Follow the loaded edge",
+      "labels": [
+        "Heel",
+        "Pass",
+        "Transfer"
+      ],
+      "ask": "The boot seems to slide even with the ankle locked.",
+      "look": "The legs open at 21, nearly align at 32 and separate in the opposite order at 44. The upper body keeps travelling.",
+      "try": "Lock a side view. Track the heel until the sole goes flat, then switch to the toe. Sample between frames while the supporting edge changes.",
+      "check": "Does the ground contact stay continuous as the free boot passes under the hips?",
+      "tags": [
+        "heel",
+        "toe",
+        "rolling",
+        "sole",
+        "plant",
+        "drift",
+        "weight",
+        "feet",
+        "foot",
+        "leg",
+        "boot",
+        "stride",
+        "walk",
+        "walking",
+        "glissement",
+        "appui",
+        "semelle",
+        "demarche",
+        "talon",
+        "pointe",
+        "marche",
+        "pas",
+        "jambe"
+      ],
+      "seconds": [
+        0.3333,
+        0.5167,
+        0.7167
+      ],
+      "cell": [
+        544,
+        306
+      ],
+      "template": "stride",
+      "sha256": "910775881ba50579b52f1517f0d94afb65fdb24f71670ae8745580641f1ecbf7"
+    },
+    {
+      "id": "warm-turn",
+      "source": "path",
+      "topic": "lighting",
+      "skill": "minecraft-lighting",
+      "board": "boards/warm-turn.jpg",
+      "frames": [
+        187,
+        221,
+        251
+      ],
+      "title": "Keep the eyes in the light",
+      "labels": [
+        "Profile",
+        "Turn",
+        "Dip"
+      ],
+      "ask": "The near cheek is bright until the actor looks down.",
+      "look": "The walker faces the sun in profile. As he turns and leans toward the bird, the front and side planes of his face stay distinct.",
+      "try": "Keep one sun direction. Try a broad return from the path. Compare the shaded eye and the ground shadow at the bottom of the dip.",
+      "check": "Can you read both the gaze and the contact shadow in a small grayscale view?",
+      "tags": [
+        "light",
+        "sun",
+        "bounce",
+        "shadow",
+        "eye",
+        "cheek",
+        "contrast",
+        "daylight",
+        "clearing",
+        "birch",
+        "lighting",
+        "soleil",
+        "lumiere",
+        "eclairage",
+        "ombre",
+        "regard",
+        "visage",
+        "sousbois"
+      ],
+      "seconds": [
+        3.1,
+        3.6667,
+        4.1667
+      ],
+      "cell": [
+        544,
+        306
+      ],
+      "sha256": "39f1f78b4580f622c9dbe8aa0c765298abc555c227e3567a245b341a7e766d80"
+    },
+    {
+      "id": "duck-echo",
+      "source": "path",
+      "topic": "acting",
+      "skill": "minecraft-acting",
+      "board": "boards/duck-echo.jpg",
+      "frames": [
+        449,
+        463,
+        476
+      ],
+      "title": "Let the little one wobble",
+      "labels": [
+        "Gather",
+        "Kick",
+        "Wobble"
+      ],
+      "ask": "A small follower looks like a scaled copy of the leader.",
+      "look": "The beak drops, one foot reaches forward and a wing opens. By 476 the bird has dipped again, still balancing on one leg.",
+      "try": "Show the guide pose first. Give the small animal a lower wind-up, a late wing catch and a shorter second attempt.",
+      "check": "Can you see the planted foot and the recovery when the sound is off?",
+      "tags": [
+        "duck",
+        "duckling",
+        "imitation",
+        "wing",
+        "balance",
+        "acting",
+        "weight",
+        "mimic",
+        "anticipation",
+        "waddle",
+        "bird",
+        "caneton",
+        "poussin",
+        "aile",
+        "imiter",
+        "imitation",
+        "equilibre",
+        "patte",
+        "oiseau"
+      ],
+      "seconds": [
+        7.4667,
+        7.7,
+        7.9167
+      ],
+      "cell": [
+        544,
+        306
+      ],
+      "sha256": "564da1adafbad0d91594673d4b47a49d5da29c9e9d273e5836b2fa999603f0d3"
+    },
+    {
+      "id": "soft-glance",
+      "source": "path",
+      "topic": "acting",
+      "skill": "minecraft-acting",
+      "board": "boards/soft-glance.jpg",
+      "frames": [
+        535,
+        550,
+        563
+      ],
+      "title": "Change the target of the gaze",
+      "labels": [
+        "Approval",
+        "Listen",
+        "Surprise"
+      ],
+      "ask": "The face looks frozen, cross-eyed or too surprised.",
+      "look": "The smile softens. The eyes shift farther left. By 563 the head tilts and the mouth opens while the pupils keep their size.",
+      "try": "Start with a small nod. Let the eyes reopen on their first target. Introduce a sound from the side before the wider head turn. Try the same poses with a neutral mouth.",
+      "check": "Can a viewer point toward the new target before the next cut?",
+      "tags": [
+        "eyes",
+        "pupil",
+        "glance",
+        "head",
+        "gaze",
+        "face",
+        "expression",
+        "smile",
+        "blink",
+        "acting",
+        "reaction",
+        "eyebrows",
+        "regard",
+        "yeux",
+        "sourire",
+        "clignement",
+        "pupilles",
+        "grimace",
+        "visage",
+        "louche"
+      ],
+      "seconds": [
+        8.9,
+        9.15,
+        9.3667
+      ],
+      "cell": [
+        544,
+        306
+      ],
+      "template": "glance",
+      "sha256": "f16b7d4525fdf135203ee5db77ef38a1cbee179717950b6eb71d486ace90b257"
+    },
+    {
+      "id": "passing-the-step",
+      "source": "path",
+      "topic": "timing",
+      "skill": "minecraft-animation",
+      "board": "boards/passing-the-step.jpg",
+      "frames": [
+        588,
+        631,
+        668
+      ],
+      "title": "Pass a gesture down the line",
+      "labels": [
+        "Watch",
+        "Copy",
+        "Hop"
+      ],
+      "ask": "Offset copies still look like a synchronized chorus.",
+      "look": "The camera travels along the row. An early bird is already holding a leg up while another is gathering its weight. The smallest bird adds a hop.",
+      "try": "Give one follower the opposite foot and another an overshoot. Keep the cause of each reaction visible long enough to pass the gesture along.",
+      "check": "With the sound muted, can you tell which bird learned the step last?",
+      "tags": [
+        "duckling",
+        "duck",
+        "flock",
+        "group",
+        "stagger",
+        "timing",
+        "wave",
+        "overlap",
+        "mimic",
+        "followers",
+        "line",
+        "birds",
+        "waddle",
+        "canetons",
+        "troupe",
+        "collectif",
+        "retard",
+        "file",
+        "foule",
+        "groupe",
+        "rythme",
+        "decalage",
+        "imitation"
+      ],
+      "seconds": [
+        9.7833,
+        10.5,
+        11.1167
+      ],
+      "cell": [
+        544,
+        306
+      ],
+      "sha256": "92f31e9b6fab22237a9c3e02a70e52be130faab688f59bbd3c21825d0063acd8"
+    },
+    {
+      "id": "last-in-line",
+      "source": "path",
+      "topic": "camera",
+      "skill": "minecraft-camera",
+      "board": "boards/last-in-line.jpg",
+      "frames": [
+        765,
+        796,
+        816
+      ],
+      "title": "Keep the straggler in frame",
+      "labels": [
+        "Late",
+        "Air",
+        "Touchdown"
+      ],
+      "ask": "Tracking the leader loses the smallest member of the group.",
+      "look": "The smallest bird trails on the left. A gap opens between its feet and its shadow. The walker looks back as the bird catches up.",
+      "try": "Check the widest spread before the jump. Ease the camera upward to uncover the ground under the last bird. Clear any foreground plant that hides its landing.",
+      "check": "Can you follow the smallest silhouette and its shadow all the way to the ground?",
+      "tags": [
+        "camera",
+        "movement",
+        "track",
+        "framing",
+        "catchup",
+        "jumping",
+        "airborne",
+        "margin",
+        "travel",
+        "jump",
+        "shadow",
+        "last",
+        "bird",
+        "duckling",
+        "retardataire",
+        "saut",
+        "travelling",
+        "cadrage",
+        "bord",
+        "caneton",
+        "ombre",
+        "groupe"
+      ],
+      "seconds": [
+        12.7333,
+        13.25,
+        13.5833
+      ],
+      "cell": [
+        544,
+        306
+      ],
+      "sha256": "aa8c650a70d1370571564fbe97065a9f385a123dabef115389a9e6a2e27e53ee"
     }
   ]
 }

@@ -18,6 +18,8 @@ MEDIA = shutil.which("ffmpeg") and shutil.which("ffprobe")
 
 def script(skill):
     folder = ROOT / "skills" / ("minecraft-" + skill) / "scripts"
+    if skill == "animation":
+        return folder / "contact.py"
     [entry] = folder.glob("*.py")
     return entry
 
@@ -136,6 +138,9 @@ class LocalChecks(unittest.TestCase):
                 elif path.stem == "minecraft-motion-templates":
                     self.assertIn(prefix + "assets/poses.json", archive.namelist())
                     self.assertIn(prefix + "assets/Impact-Timing.jsx", archive.namelist())
+                elif path.stem == "minecraft-animation":
+                    self.assertEqual(set(archive.namelist()), {prefix + p for p in
+                                     ("SKILL.md", "scripts/contact.py", "scripts/sole.py")})
                 elif path.stem == "minecraft-pose-check":
                     self.assertEqual(set(archive.namelist()), {prefix + p for p in
                                      ("SKILL.md", "scripts/pose_check.py", "scripts/review.py")})

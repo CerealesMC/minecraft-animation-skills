@@ -1,11 +1,12 @@
 # Shot boards
 
-Each board shows three selected frames. Read left to right. The numbers count from frame 1 at 30 fps. Start with the action, hide the notes and decide which picture makes it clear. Then open the test.
+Each board shows three selected frames. Read left to right. Frames start at 1. À la file runs at 60 fps. The four earlier projects run at 30 fps. Start with the action, hide the notes and decide which picture makes it clear. Then open the test.
 
 - [Vanadia](#vanadia) · 8 boards
 - [La fugueuse](#la-fugueuse) · 4 boards
 - [Le raccourci](#le-raccourci) · 4 boards
 - [FairyNetwork](#fairynetwork) · 6 boards
+- [À la file](#stride-study) · 6 boards
 
 [Back to the guide](../README.md)
 
@@ -490,3 +491,129 @@ Move the insect through a near plane in the same screen direction. Place the cut
 </details>
 
 [Back to the boards](#shot-boards)
+
+<a id="stride-study"></a>
+
+## À la file
+
+A walker shows one duckling a silly step. Five more try it behind his back. Follow the transfer of weight, then the transfer of attention. All six boards use 60 fps.
+
+### Follow the loaded edge
+
+![À la file · 21 Heel · 32 Pass · 44 Transfer](../skills/minecraft-shot-atlas/assets/boards/sole-roll.jpg)
+
+**21 Heel · 32 Pass · 44 Transfer**
+
+The legs open at 21, nearly align at 32 and separate in the opposite order at 44. The upper body keeps travelling.
+
+<details>
+
+<summary>Try the shot · posing</summary>
+
+Lock a side view. Track the heel until the sole goes flat, then switch to the toe. Sample between frames while the supporting edge changes.
+
+**Review**  Does the ground contact stay continuous as the free boot passes under the hips?
+
+[minecraft-animation](../skills/minecraft-animation/SKILL.md) · [Build the walking exercise](motion-studies/README.md#stride)
+
+</details>
+
+### Keep the eyes in the light
+
+![À la file · 187 Profile · 221 Turn · 251 Dip](../skills/minecraft-shot-atlas/assets/boards/warm-turn.jpg)
+
+**187 Profile · 221 Turn · 251 Dip**
+
+The walker faces the sun in profile. As he turns and leans toward the bird, the front and side planes of his face stay distinct.
+
+<details>
+
+<summary>Try the shot · lighting</summary>
+
+Keep one sun direction. Try a broad return from the path. Compare the shaded eye and the ground shadow at the bottom of the dip.
+
+**Review**  Can you read both the gaze and the contact shadow in a small grayscale view?
+
+[minecraft-lighting](../skills/minecraft-lighting/SKILL.md)
+
+</details>
+
+### Let the little one wobble
+
+![À la file · 449 Gather · 463 Kick · 476 Wobble](../skills/minecraft-shot-atlas/assets/boards/duck-echo.jpg)
+
+**449 Gather · 463 Kick · 476 Wobble**
+
+The beak drops, one foot reaches forward and a wing opens. By 476 the bird has dipped again, still balancing on one leg.
+
+<details>
+
+<summary>Try the shot · acting</summary>
+
+Show the guide pose first. Give the small animal a lower wind-up, a late wing catch and a shorter second attempt.
+
+**Review**  Can you see the planted foot and the recovery when the sound is off?
+
+[minecraft-acting](../skills/minecraft-acting/SKILL.md)
+
+</details>
+
+### Change the target of the gaze
+
+![À la file · 535 Approval · 550 Listen · 563 Surprise](../skills/minecraft-shot-atlas/assets/boards/soft-glance.jpg)
+
+**535 Approval · 550 Listen · 563 Surprise**
+
+The smile softens. The eyes shift farther left. By 563 the head tilts and the mouth opens while the pupils keep their size.
+
+<details>
+
+<summary>Try the shot · acting</summary>
+
+Start with a small nod. Let the eyes reopen on their first target. Introduce a sound from the side before the wider head turn. Try the same poses with a neutral mouth.
+
+**Review**  Can a viewer point toward the new target before the next cut?
+
+[minecraft-acting](../skills/minecraft-acting/SKILL.md) · [Build the expression exercise](motion-studies/README.md#glance)
+
+</details>
+
+### Pass a gesture down the line
+
+![À la file · 588 Watch · 631 Copy · 668 Hop](../skills/minecraft-shot-atlas/assets/boards/passing-the-step.jpg)
+
+**588 Watch · 631 Copy · 668 Hop**
+
+The camera travels along the row. An early bird is already holding a leg up while another is gathering its weight. The smallest bird adds a hop.
+
+<details>
+
+<summary>Try the shot · timing</summary>
+
+Give one follower the opposite foot and another an overshoot. Keep the cause of each reaction visible long enough to pass the gesture along.
+
+**Review**  With the sound muted, can you tell which bird learned the step last?
+
+[minecraft-animation](../skills/minecraft-animation/SKILL.md)
+
+</details>
+
+### Keep the straggler in frame
+
+![À la file · 765 Late · 796 Air · 816 Touchdown](../skills/minecraft-shot-atlas/assets/boards/last-in-line.jpg)
+
+**765 Late · 796 Air · 816 Touchdown**
+
+The smallest bird trails on the left. A gap opens between its feet and its shadow. The walker looks back as the bird catches up.
+
+<details>
+
+<summary>Try the shot · camera</summary>
+
+Check the widest spread before the jump. Ease the camera upward to uncover the ground under the last bird. Clear any foreground plant that hides its landing.
+
+**Review**  Can you follow the smallest silhouette and its shadow all the way to the ground?
+
+[minecraft-camera](../skills/minecraft-camera/SKILL.md)
+
+</details>

@@ -221,6 +221,81 @@ def relay():
     return "Visitor"
 
 
+def stride():
+    """A pair of rigid soles, a moving weight and fixed contact marks."""
+    for title, shell, trim in [("Lead boot", "jade", "mint"), ("Trail boot", "cherry", "brass")]:
+        part = Model()
+        part.box((0, 0, -.280), (.243, .249, .543), shell)
+        part.box((0, -.002, -.475), (.252, .255, .045), trim)
+        part.box((0, 0, -.567), (.237, .242, .03), "ink")
+        part.box((0, 0, -.643), (.25, .25, .152), "slate")
+        part.box((0, -.127, -.668), (.165, .005, .02), trim)
+        # Clear edges allow exact heel and toe measurements in sole.py.
+        part.box((0, 0, -.7345), (.25, .25, .031), trim)
+        part.save(title, 0, 0)
+    bar = Model()
+    bar.box((0, 0, -.013), (.106, .545, .106), "gunmetal")
+    bar.box((0, 0, .089), (.21, .567, .13), "slate")
+    bar.box((0, 0, .166), (.219, .576, .039), "steel")
+    bar.box((0, 0, .213), (.19, .533, .056), "ivory")
+    bar.box((0, -.288, .096), (.052, .016, .059), "ivory")
+    bar.save("Balance")
+    ticks = Model()
+    for i in range(-20, 21):
+        ticks.box((i*.13, -.57, .001), (.012, .085 if i % 3 == 0 else .038, .002), "steel")
+    for x, trim in [(-1.17, "brass"), (-.39, "mint"), (.39, "brass"), (1.17, "mint")]:
+        for edge in (-.125, .125):
+            ticks.box((x+edge, -.416, .001), (.012, .111, .002), trim)
+        ticks.box((x, -.466, .001), (.26, .012, .002), trim)
+    ticks.save("Ground marks", 1, 0)
+    return "Lead boot"
+
+
+def glance():
+    """A small training head with one shared eye control in head space."""
+    head = Model()
+    head.box((0, 0, 0), (1.31, .78, .98), "slate")
+    head.box((0, -.074, .022), (1.335, .48, .93), "jade")
+    head.box((0, -.387, .01), (1.26, .085, .91), "brass")
+    head.box((0, -.431, .012), (1.225, .076, .873), "ivory")
+    head.box((0, -.085, .464), (1.24, .625, .115), "jade")
+    head.box((0, -.382, .438), (1.236, .066, .053), "mint")
+    for i in (-1, 1):
+        head.box((i*.682, -.02, 0), (.123, .43, .455), "gunmetal")
+        head.box((i*.744, -.02, 0), (.042, .29, .315), "brass")
+        head.box((i*.766, -.02, 0), (.021, .158, .165), "core")
+        head.box((i*.424, -.47, -.122), (.145, .009, .043), "brass")
+    hub = head.save("Head", bevel=.012)
+    neck = Model()
+    neck.box((.155, .032, -.652), (.38, .392, .582), "ink")
+    neck.box((.155, .032, -.632), (.44, .412, .064), "brass")
+    neck.box((.155, .032, -.841), (1.015, .553, .289), "jade")
+    neck.box((.155, -.249, -.831), (.52, .023, .049), "mint")
+    neck.save("Collar", 1, .011)
+    whites, dark, corners = Model(), Model(), Model()
+    for i in (-1, 1):
+        whites.box((i*.298, 0, 0), (.362, .008, .174), "ice")
+        dark.box((i*.298, 0, 0), (.141, .008, .177), "ink")
+        corners.box((i*.124, 0, .024), (.052, .008, .055), "cherry")
+    # The eye pair inherits the blink, which inherits the head rotation.
+    lids = Model()
+    for i in (-1, 1):
+        lids.box((i*.298, 0, 0), (.371, .009, .021), "cherry")
+    lids.save("Lids", bevel=0).parent = hub
+    slot = whites.save("Blink", bevel=0)
+    slot.parent = hub
+    dark.save("Gaze", bevel=0).parent = slot
+    corners.save("Smile", bevel=0).parent = hub
+    Model().box((0, 0, 0), (.21, .01, .051), "cherry").save("Mouth", bevel=0).parent = hub
+    cue = Model()
+    cue.box((0, 0, 0), (.153, .135, .153), "brass", 45)
+    cue.box((0, -.07, 0), (.117, .03, .117), "core", 45)
+    cue.box((-.156, .003, 0), (.045, .04, .045), "amber", 45)
+    cue.box((.16, .011, 0), (.045, .04, .045), "amber", 45)
+    cue.save("Signal")
+    return "Gaze"
+
+
 def animate(obj, rows, at):
     obj.rotation_mode = "QUATERNION"
     for t,*r in rows:
@@ -321,7 +396,7 @@ def wake(lesson,at):
 def stage(study, lesson, at):
     far = study == "bank"
     width = 8 if far else 3.9
-    floor = -.918 if study == "strike" else -1.5
+    floor = {"strike": -.918, "stride": 0.0}.get(study, -1.5)
     if not far:
         wall = Model()
         wall.box((0,width+.1,1.),(38,.2,24),"back")
@@ -346,6 +421,12 @@ def stage(study, lesson, at):
     light("Sky",(-1*scale,2*scale,2.3*scale),"43ccff",142*scale**2,2*scale)
     if not far:
         light("Wash",(-1.,.94,1.5),"388ccc",63,2.45,(0,width,.1))
+    if study == "glance":
+        light("Cheek bounce", (1.75, -2.65, -.55), "ffd59a", 68, 1.85)
+        return
+    if study == "stride":
+        light("Toe bounce", (2.3, -1.7, .66), "99ccfd", 70, 1.7)
+        return
     frame, loc, hue, amount = {
         "strike":(23,(0,-.28,.129),"ff8824",19),
         "bank":(182,(0,.16,.24),"a8ffff",18),
@@ -405,7 +486,7 @@ def pose_file(src, lesson_id, table):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    builders = {"strike":strike, "bank":bank, "parry":parry, "relay":relay}
+    builders = {"strike":strike, "bank":bank, "parry":parry, "relay":relay, "stride":stride, "glance":glance}
     ap.add_argument("lesson", choices=builders)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--poses", type=Path, help="Single JSON export from the shot atlas")
@@ -483,7 +564,16 @@ def main():
     guide.write("MOTION STUDY  /  " + lesson["title"] + "\n\n")
     guide.write("Press Numpad 0 for the camera, then Space to play.\n")
     guide.write("Select "+target+" and open the Graph Editor for sampled keys.\n")
-    guide.write("Practice geometry. Source camera movement in a 16 by 9 study frame.\n")
+    if a.lesson == "glance":
+        guide.write("The paired pupils move in Blink space, under Head. Negative local X looks left.\n")
+        guide.write("Set playback sync to Play Every Frame for a pose review.\n")
+        guide.write("Slide the Head keys later. Keep Gaze and Signal fixed. Watch in camera view.\n")
+    elif a.lesson == "stride":
+        guide.write("Track the mint sole against its two fixed ground marks.\n")
+        guide.write("The near heel holds first. When the sole lies flat, switch to the toe.\n")
+        guide.write("These independent teaching shapes use a new camera and stage.\n")
+    else:
+        guide.write("Practice geometry. Source camera movement in a 16 by 9 study frame.\n")
     guide.write("Position, rotation and scale are local to this study. Inspect contact again after edits.\n\n")
     for f,label in lesson["beats"]:
         guide.write(str(at(f)).rjust(5)+"    "+label+"\n")

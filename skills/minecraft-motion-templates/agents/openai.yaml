@@ -1,4 +1,4 @@
 interface:
   display_name: "Minecraft · Motion templates"
-  short_description: "Build four editable Blender studies and AE cues"
+  short_description: "Build six editable Blender studies and AE cues"
   default_prompt: "Use $minecraft-motion-templates to create a strike study, then move the rebound four frames later while keeping contact."

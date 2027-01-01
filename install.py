@@ -13,7 +13,7 @@ AVAILABLE = (*PRODUCTION, "shot-notes", *WORKSHOP)
 SCRIPTS = {
     "storyboard": ("timing.py",),
     "assets": ("inventory.py",),
-    "animation": ("contact.py",),
+    "animation": ("contact.py", "sole.py"),
     "camera": ("framing.py",),
     "lighting": ("contrast.py",),
     "vfx": ("check_export.py",),

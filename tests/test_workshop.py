@@ -45,7 +45,7 @@ class Workshop(Scratch):
         python(*args, "--production", ok=False)
 
     def test_read_selected_studies(self):
-        self.assertIn("OK workshop 4 sources", python(FIND, "--check"))
+        self.assertIn("OK workshop 5 sources", python(FIND, "--check"))
         for query, shot in [("flèche contre épée", "blade-contact"), ("eau aile virage", "wing-skim"),
                             ("marteau prise", "raised-hammer")]:
             records = json.loads(python(FIND, query, "--json"))
@@ -59,6 +59,17 @@ class Workshop(Scratch):
         self.assertEqual(json.loads(python(FIND, "unknownxyz", "--json")), [])
         python(FIND, "--id", "unknown", ok=False)
         python(FIND, "turn", "--limit", "0", ok=False)
+
+    def test_stride_clock_and_gaze(self):
+        for query, name in (("regard louche", "soft-glance"), ("caneton imitation", "duck-echo")):
+            self.assertEqual(json.loads(python(FIND, query, "--json"))[0]["id"], name)
+        gaze = json.loads(python(FIND, "--id", "soft-glance", "--details", "--json"))[0]
+        self.assertEqual(gaze["template"], "glance")
+        step = json.loads(python(FIND, "--id", "sole-roll", "--details", "--json"))[0]
+        self.assertEqual(step["template"], "stride")
+        self.assertEqual(step["frames"], [21, 32, 44])
+        for f, sec in zip(step["frames"], step["seconds"]):
+            self.assertAlmostEqual(sec, (f - 1) / 60, places=3)
 
     def test_reader_and_archive_agree(self):
         folder = ATLAS / "assets"
@@ -170,7 +181,7 @@ class Workshop(Scratch):
         self.assertEqual(next(e for e in mix["cues"] if e["cue"]=="parry")["target_sample"], 422400)
 
     def test_pose_data_and_js(self):
-        self.assertEqual(set(LIB["lessons"]), {"bank", "parry", "strike", "relay"})
+        self.assertEqual(set(LIB["lessons"]), {"bank", "parry", "strike", "relay", "stride", "glance"})
         for item in LIB["lessons"].values():
             times = [r[0] for r in item["tracks"]["Framing"]]
             self.assertEqual(times, sorted(set(times)))
@@ -243,6 +254,45 @@ class PracticeScene(Scratch):
         self.assertTrue(all(x.startswith(b"\x89PNG") for x in images))
         self.assertGreater(len(set(images)), 1)
         self.assertEqual(scene.read_bytes(), before)
+
+    def test_glance_guide(self):
+        data = LIB["lessons"]["glance"]
+        exported = self.tmp / "glance.poses.json"
+        exported.write_text(json.dumps({**LIB, "lessons": {"glance": data}}), "utf8")
+        scene = self.study("glance", "--poses", exported, "--start", 1, "--stretch", 2)
+        code = self.tmp / "check.py"
+        code.write_text("""
+import bpy
+s = bpy.context.scene
+assert (s.render.fps, s.frame_start, s.frame_end) == (60, 1, 129)
+g, b, h = (s.objects[name] for name in ("Gaze", "Blink", "Head"))
+assert g.parent == b and b.parent == h
+def pose(frame):
+    s.frame_set(1 + 2 * (frame - 511))
+    return (g.location.x, b.scale.z, tuple(h.rotation_quaternion), s.objects["Mouth"].scale.z)
+assert pose(525)[1] < .04 and pose(535)[1] == 1
+before, eyes, head = (pose(n) for n in (545, 550, 563))
+assert eyes[0] < before[0] and eyes[2] == before[2] and head[2] != eyes[2]
+assert head[3] > 2 * eyes[3]
+for f in range(1, 130):
+    s.frame_set(f)
+    assert abs(g.location.x) + .141 / 2 <= .362 / 2
+""", "utf8")
+        run(BLENDER, "-b", "--factory-startup", "--disable-autoexec", scene,
+            "--python-exit-code", 1, "-P", code)
+
+    def test_stride_contact(self):
+        scene = self.study("stride", "--start", 1, "--stretch", 2)
+        result = self.tmp / "plant.json"
+        sole = SKILLS / "minecraft-animation/scripts/sole.py"
+        run(BLENDER, "-b", "--factory-startup", "--disable-autoexec", "--python-exit-code", 1,
+            "-P", sole, "--", scene, "--mesh", "Lead boot", "--start", 1, "--end", 47,
+            "--subdivisions", 2, "--out", result)
+        report = json.loads(result.read_text("utf8"))
+        self.assertEqual(report["samples"], 93)
+        self.assertEqual([x["state"] for x in report["intervals"]], ["contact"])
+        self.assertIn(23, report["intervals"][0]["edge_changes"])
+        self.assertLess(report["largest_drift"], .0001)
 
     def test_bank_relay_and_errors(self):
         for key in ("bank", "relay"):
