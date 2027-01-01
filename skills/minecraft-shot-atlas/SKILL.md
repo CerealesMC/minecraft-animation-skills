@@ -41,3 +41,5 @@ Edit the three labels, the visible evidence, the trial and the check in that sep
 ## Compare a walk and a reaction
 
 Look up `sole-roll` for the weight transfer, `duck-echo` for the imitation, `soft-glance` for the cue, `passing-the-step` for the group and `last-in-line` for the camera. The À la file boards use 60 fps. Use elapsed seconds when comparing their intervals with a 30 fps source. The `stride` pose export rebuilds a short foot exercise with new geometry.
+
+*À la file* uses [Rio’s Simplified MC Rig](https://riostarlin.gumroad.com/l/twbjuh) by Rio Starlin ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We adapted the Maya model and eye sprites for Blender and rebuilt the controls. When you use another rig, transfer the timing and check the eye direction in the shot camera.

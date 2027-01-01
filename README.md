@@ -216,6 +216,8 @@ The companion project, [Minecraft Animation Brain](https://github.com/CerealesMC
 
 ## Credits
 
+*À la file* uses [Rio’s Simplified MC Rig](https://riostarlin.gumroad.com/l/twbjuh) by Rio Starlin ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We adapted the Maya model and eye sprites for Blender and rebuilt the controls. The `stride` and `glance` exercises use their own models and run without the rig.
+
 *La fugueuse* used [Ice Cube by DarthLilo and contributors](https://github.com/DarthLilo/ice_cube) for body, hand and face controls, [MCprep by Patrick W. Crawford and contributors](https://theduckcow.com/dev/blender/mcprep/) for materials, and Minecraft Java Edition textures. The smith's skin, hammer and glowing cube were made for the shot. The pipeline includes [Blender](https://www.blender.org/) and [After Effects](https://www.adobe.com/products/aftereffects.html).
 
 Separate look tests used [Sparkle by MrRobot and TylerBits](https://discord.gg/t7VuggrTJ8) for sky and light and [Bare Bones by RobotPants](https://modrinth.com/resourcepack/bare-bones) for simpler surfaces. The practice scenes work without these add-ons.
